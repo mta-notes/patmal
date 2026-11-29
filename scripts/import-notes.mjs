@@ -104,6 +104,23 @@ const TOPICS = [
       ],
     ],
   },
+  {
+    dir: "02-spring",
+    title: "Spring",
+    file: "2 - Spring.md",
+    pages: [
+      { slug: "01-why-spring", description: "Spring כמטרייה של פרויקטים, שליטה מלאה מול היפוך שליטה (IoC), הזרקת תלויות וחיפוש תלויות." },
+      { slug: "02-spring-core", description: "הקונטיינר וה-Beans, קצת היסטוריה, שלוש דרכים להגדיר את Spring, reflection, והוספת Spring לפרויקט." },
+      { slug: "03-xml-beans", title: "הגדרת Beans ב-XML", description: "קובץ ההגדרות, getBean, Setter ו-Constructor Injection, ref, Bean אנונימי ואוספים." },
+      { slug: "04-scope-and-autowire", description: "singleton מול prototype, ה-scopes של אפליקציות ווב, אתחול עצל ו-autowire ב-XML." },
+      { slug: "05-lifecycle", title: "מחזור החיים של Bean", description: "ממשקי Aware, מתודות אתחול והשמדה, shutdown hook, Bean Post Processor ו-Bean Factory Post Processor." },
+      { slug: "06-java-config", title: "הגדרות ב-Java עם @Configuration", description: "אנוטציות, @Configuration ו-@Bean, AnnotationConfigApplicationContext, @Import, @Scope, ו-XML מול Java." },
+      { slug: "07-components", title: "Beans עצמאיים עם @Component", description: "@Component ו-@ComponentScan, @Autowired על שדות, setters, constructors ואוספים, stereotypes ו-@Resource." },
+      { slug: "08-properties", description: "משתני סביבה ו-system properties, Environment ו-PropertySource, @PropertySource, @Value ו-PropertySourcesPlaceholderConfigurer." },
+      { slug: "09-events", title: "אירועים", description: "Observer בין Beans: ApplicationEvent, publishEvent, @EventListener, שרשור אירועים ואירועים מובנים." },
+      { slug: "10-summary", description: "התמונה הגדולה, מה כותבים בכל אחת משלוש הדרכים, מילון מונחים וקישורים להרחבה." },
+    ],
+  },
 ]
 
 // "ראו גם" בסוף עמוד, לא חובה. כל קישור: [עמוד, כותרת בעמוד (או null), טקסט, למה כדאי לקרוא].
