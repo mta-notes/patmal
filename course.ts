@@ -9,16 +9,15 @@ const site = await createSite({
   name: "פיתוח תוכנה מקצה לקצה",
   repository,
   baseUrl: "mta-notes.github.io/patmal",
-  // אופציונלי: האייקון (בלשונית ובראש האתר) והצבע המרכזי. אייקון: שם מ-
-  // https://lucide.dev/icons או קובץ בריפו ("icon.svg"); צבע כ-"#rrggbb".
-  // icon: "book-open",
-  // color: "#0f766e",
+  // שכבות (כלי בנייה, פריימוורק, אפליקציה), על כחול.
+  icon: "layers",
+  color: "#0369a1",
 
   hero: {
-    eyebrow: "סיכומי הקורס",
-    title: "פיתוח תוכנה מקצה לקצה,",
-    titleAccent: "בעברית.",
-    lead: "כל החומר של הקורס, מסודר לפי נושאים, עם חיפוש ומצב כהה.",
+    eyebrow: "סיכומי הקורס, סמסטר א' תשפ\"ז",
+    title: "פיתוח תוכנה,",
+    titleAccent: "מקצה לקצה.",
+    lead: "צד השרת של ג'אווה, מכלי הבנייה ועד אפליקציה שלמה: Maven, Spring ו־Spring Boot. כל החומר של הקורס, מסודר לפי נושאים, עם דוגמאות קוד מלאות.",
     primary: { text: "להתחיל לקרוא" },
     secondary: { text: "הקוד ב-GitHub", href: `https://github.com/${repository}`, icon: "github" },
   },
