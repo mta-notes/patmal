@@ -1,6 +1,7 @@
 ---
 title: "מחזור החיים של Bean"
 group: "Spring"
+topic: 2
 description: "ממשקי Aware, מתודות אתחול והשמדה, shutdown hook, Bean Post Processor ו-Bean Factory Post Processor."
 exercises:
   - n: "2.9"
@@ -33,7 +34,7 @@ flowchart LR
 
 ## 5.2 Aware: Bean שרוצה לדעת דברים על Spring
 
-לפעמים Bean צריך גישה לאובייקטים שהם בעצם של Spring. למשל, Bean שרוצה לדעת **מה השם שלו** בהגדרות של Spring, כדי לכתוב אותו בלוג ("ה-Bean בשם `backupSender` שלח הודעה"). או Bean שצריך גישה ל-**Application Context** עצמו, כדי להשתמש ביכולות שלו (למשל לפרסם אירועים, שנראה [[02-spring/09-events|בפרק 21]]) או כדי לחשוף אותו לחלקים במערכת ש-Spring לא מנהל.
+לפעמים Bean צריך גישה לאובייקטים שהם בעצם של Spring. למשל, Bean שרוצה לדעת **מה השם שלו** בהגדרות של Spring, כדי לכתוב אותו בלוג ("ה-Bean בשם `backupSender` שלח הודעה"). או Bean שצריך גישה ל-**Application Context** עצמו, כדי להשתמש ביכולות שלו (למשל לפרסם אירועים, שנראה [[spring/21-events|בפרק 21]]) או כדי לחשוף אותו לחלקים במערכת ש-Spring לא מנהל.
 
 לשם כך Spring מציע **ממשקי Awareness** שכל מחלקה יכולה לבחור לממש. לכל אחד מהם יש מתודת set אחת, ו-Spring קורא לה בזמן היצירה של ה-Bean (ב-reflection, כמובן). שני הנפוצים ביותר הם:
 
@@ -52,7 +53,7 @@ public class ConnectionPool implements BeanNameAware, ApplicationContextAware {
 }
 ```
 
-`BeanNameAware` נותן ל-Bean את השם שלו, ו-`ApplicationContextAware` נותן לו את ה-Application Context. יש עוד ממשקים כאלה, למשל `BeanFactoryAware` (שהערות הדובר מזכירות כשלישי), `EnvironmentAware` (שנפגוש [[02-spring/08-properties|בפרק 20]]) ו-`ApplicationEventPublisherAware`, אבל שני אלה הם הנפוצים. ואת ה-Application Context אפשר לקבל גם בלי לממש שום ממשק, פשוט עם autowiring, כמו כל Bean אחר. נראה את זה [[02-spring/07-components|בפרק 19]].
+`BeanNameAware` נותן ל-Bean את השם שלו, ו-`ApplicationContextAware` נותן לו את ה-Application Context. יש עוד ממשקים כאלה, למשל `BeanFactoryAware` (שהערות הדובר מזכירות כשלישי), `EnvironmentAware` (שנפגוש [[spring/20-properties|בפרק 20]]) ו-`ApplicationEventPublisherAware`, אבל שני אלה הם הנפוצים. ואת ה-Application Context אפשר לקבל גם בלי לממש שום ממשק, פשוט עם autowiring, כמו כל Bean אחר. נראה את זה [[spring/19-components|בפרק 19]].
 
 > [!הרחבה משעממת] הרחבה משעממת: BeanFactory מול ApplicationContext
 > מתחת ל-`ApplicationContext` יושב ממשק בסיסי יותר בשם `BeanFactory`, שיודע רק ליצור Beans ולתת אותם. `ApplicationContext` יורש ממנו ומרחיב אותו הרבה: אירועים, properties, הודעות בשפות שונות ועוד. לכן בקוד של אפליקציה אין סיבה לעבוד עם `BeanFactory` ישירות, וההערות של המצגת מתארות אותו כמיושן שנשאר בשביל תאימות לאחור. זה נכון מבחינת הקוד שלנו, אבל בפנים הוא עדיין חי ובועט: ה-Application Context מחזיק `BeanFactory` ומעביר אליו את העבודה, [[#5.7 Bean Factory Post Processor|ובסעיף 5.7]] נקבל אותו ישירות כפרמטר.
@@ -313,7 +314,7 @@ Spring יקרא לכל ה-Bean Post Processors הרשומים **עבור כל Be
 <bean class="mta.patmal.spring.processors.SenderValidator"/>
 ```
 
-ועכשיו אפשר לענות על השאלה מתחילת הסעיף: Spring עצמו משתמש ב-Bean Post Processors **בכל מקום**, כדי לממש הרבה מהיכולות שלו. חלק מממשקי ה-Aware [[#5.2 Aware: Bean שרוצה לדעת דברים על Spring|מסעיף 5.2]], כמו `ApplicationContextAware`, ממומשים כך. ה-`CommonAnnotationBeanPostProcessor` הוא Bean Post Processor שמחפש `@PostConstruct` ו-`@PreDestroy` (ו-`@Resource`, שנפגוש [[02-spring/07-components|בפרק 19]]) ומפעיל אותם. ה-`AutowiredAnnotationBeanPostProcessor` הוא זה שיממש את `@Autowired`. ועוד הרבה. הרבה מה"קסם" של Spring הוא בעצם Bean Post Processor שמישהו כתב.
+ועכשיו אפשר לענות על השאלה מתחילת הסעיף: Spring עצמו משתמש ב-Bean Post Processors **בכל מקום**, כדי לממש הרבה מהיכולות שלו. חלק מממשקי ה-Aware [[#5.2 Aware: Bean שרוצה לדעת דברים על Spring|מסעיף 5.2]], כמו `ApplicationContextAware`, ממומשים כך. ה-`CommonAnnotationBeanPostProcessor` הוא Bean Post Processor שמחפש `@PostConstruct` ו-`@PreDestroy` (ו-`@Resource`, שנפגוש [[spring/19-components|בפרק 19]]) ומפעיל אותם. ה-`AutowiredAnnotationBeanPostProcessor` הוא זה שיממש את `@Autowired`. ועוד הרבה. הרבה מה"קסם" של Spring הוא בעצם Bean Post Processor שמישהו כתב.
 
 ## 5.7 Bean Factory Post Processor
 
@@ -335,7 +336,7 @@ public void postProcessBeanFactory(ConfigurableListableBeanFactory beanFactory) 
 }
 ```
 
-הוא נקרא **פעם אחת**, אחרי שכל ההגדרות נקראו ולפני שאף Bean נוצר. הוא נרשם כ-Bean רגיל, ובלי id, כמו Bean Post Processor. בתוכו אפשר לקרוא את ההגדרות, ואפילו **לשנות** אותן: להחליף ערך של property, לשנות scope, להוסיף הגדרה. ה-Bean Factory Post Processor המפורסם ביותר של Spring עושה בדיוק את זה: הוא עובר על כל ההגדרות ומחליף ערכים כמו `${shipping.fee}` בערכים אמיתיים מקובץ properties. נכיר אותו [[02-spring/08-properties|בפרק 20]].
+הוא נקרא **פעם אחת**, אחרי שכל ההגדרות נקראו ולפני שאף Bean נוצר. הוא נרשם כ-Bean רגיל, ובלי id, כמו Bean Post Processor. בתוכו אפשר לקרוא את ההגדרות, ואפילו **לשנות** אותן: להחליף ערך של property, לשנות scope, להוסיף הגדרה. ה-Bean Factory Post Processor המפורסם ביותר של Spring עושה בדיוק את זה: הוא עובר על כל ההגדרות ומחליף ערכים כמו `${shipping.fee}` בערכים אמיתיים מקובץ properties. נכיר אותו [[spring/20-properties|בפרק 20]].
 
 ההבדל בין השניים, בשורה אחת: **Bean Post Processor** רץ על כל **Bean** (מופע), אחרי שנוצר. **Bean Factory Post Processor** רץ פעם אחת על **ההגדרות**, לפני שמשהו נוצר.
 

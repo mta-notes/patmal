@@ -1,6 +1,7 @@
 ---
 title: "אירועים"
 group: "Spring"
+topic: 2
 description: "Observer בין Beans: ApplicationEvent, publishEvent, @EventListener, שרשור אירועים ואירועים מובנים."
 exercises:
   - n: "2.21"
@@ -41,7 +42,7 @@ public class OrderPlacedEvent extends ApplicationEvent {
 
 כדי לעבוד עם אירועים צריך שני צדדים: מפרסם ומאזין.
 
-**המפרסם** מפרסם אירוע דרך `ApplicationContext.publishEvent(<event>)`. ואיך Bean משיג את ה-Application Context? אנחנו כבר מכירים שתי דרכים: לממש את `ApplicationContextAware` ([[02-spring/05-lifecycle#5.2 Aware: Bean שרוצה לדעת דברים על Spring|סעיף 5.2]]), או להשתמש ב-`@Autowired`. בפועל מקובל להזריק את הממשק המצומצם `ApplicationEventPublisher`, שה-Application Context מממש. זה אותו אובייקט בדיוק, אבל ה-Bean מקבל רק את מה שהוא צריך: את היכולת לפרסם.
+**המפרסם** מפרסם אירוע דרך `ApplicationContext.publishEvent(<event>)`. ואיך Bean משיג את ה-Application Context? אנחנו כבר מכירים שתי דרכים: לממש את `ApplicationContextAware` ([[spring/17-lifecycle#5.2 Aware: Bean שרוצה לדעת דברים על Spring|סעיף 5.2]]), או להשתמש ב-`@Autowired`. בפועל מקובל להזריק את הממשק המצומצם `ApplicationEventPublisher`, שה-Application Context מממש. זה אותו אובייקט בדיוק, אבל ה-Bean מקבל רק את מה שהוא צריך: את היכולת לפרסם.
 
 ```java
 @Service
@@ -243,7 +244,7 @@ StoreLifecycle: the store is closing
 
 ושלישית, **אירועים מובנים**: "the store is open" הודפס כשהקונטיינר סיים לעלות (`ContextRefreshedEvent`), ו-"the store is closing" כשקראנו ל-`ctx.close()` (`ContextClosedEvent`).
 
-ומה עם הסדר בין המאזינים? כמו ברשימה של Beans [[02-spring/07-components#ex-2-16|בדוגמה 2.16]], הוא לא מובטח. אם צריך שהמחסן יעדכן את המלאי לפני שהמייל נשלח, שמים `@Order` על מתודות ה-`@EventListener`.
+ומה עם הסדר בין המאזינים? כמו ברשימה של Beans [[spring/19-components#ex-2-16|בדוגמה 2.16]], הוא לא מובטח. אם צריך שהמחסן יעדכן את המלאי לפני שהמייל נשלח, שמים `@Order` על מתודות ה-`@EventListener`.
 
 ועכשיו תחשבו מה צריך לעשות כדי שמחלקת הסטטיסטיקה תספור הזמנות: מחלקה חדשה עם `@Component` ומתודה עם `@EventListener`. `OrderService` לא משתנה בכלל, וגם אף אחד מהמאזינים האחרים.
 

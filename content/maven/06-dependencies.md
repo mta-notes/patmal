@@ -1,6 +1,7 @@
 ---
 title: "תלויות"
 group: "Maven"
+topic: 1
 description: "הצהרה על תלות, Classifier, SNAPSHOT מול RELEASE, פתרון תלויות, תלויות טרנזיטיביות וה־Dependency Plugin."
 exercises:
   - n: "1.5"
@@ -80,7 +81,7 @@ public class App {
 }
 ```
 
-`mvn clean install`, והפלט של ה-exec plugin [[01-maven/05-plugins#ex-1-4|מדוגמה 1.4]]:
+`mvn clean install`, והפלט של ה-exec plugin [[maven/05-plugins#ex-1-4|מדוגמה 1.4]]:
 
 ```text
 [INFO] --- exec:3.6.2:java (default) @ hello-world ---
@@ -122,7 +123,7 @@ mta.patmal.maven:hello-world:jar:1.0-SNAPSHOT
    \- org.slf4j:slf4j-api:jar:1.7.36:runtime
 ```
 
-כתבנו תלות אחת וקיבלנו חמש. `kafka-clients` מביאה איתה שלוש ספריות דחיסה (zstd, ‏lz4 ו-snappy) ואת SLF4J, ה-API של לוגים. אלה התלויות הטרנזיטיביות [[#6.5 תלויות טרנזיטיביות|מסעיף 6.5]], ו-Maven יודע עליהן מקובץ ה-`.pom` שירד ליד ה-jar. בסוף כל שורה מופיע ה-scope. אצל ארבע הספריות של Kafka הוא `runtime`, כי ה-POM של Kafka מצהיר שהן נדרשות רק בזמן ריצה ([[01-maven/07-conflicts-and-scopes#6.9 Scopes — מתי תלות זמינה|סעיף 6.9]]). גם JUnit הביא שלוש ספריות משלו, ב-scope `test`.
+כתבנו תלות אחת וקיבלנו חמש. `kafka-clients` מביאה איתה שלוש ספריות דחיסה (zstd, ‏lz4 ו-snappy) ואת SLF4J, ה-API של לוגים. אלה התלויות הטרנזיטיביות [[#6.5 תלויות טרנזיטיביות|מסעיף 6.5]], ו-Maven יודע עליהן מקובץ ה-`.pom` שירד ליד ה-jar. בסוף כל שורה מופיע ה-scope. אצל ארבע הספריות של Kafka הוא `runtime`, כי ה-POM של Kafka מצהיר שהן נדרשות רק בזמן ריצה ([[maven/07-conflicts-and-scopes#6.9 Scopes — מתי תלות זמינה|סעיף 6.9]]). גם JUnit הביא שלוש ספריות משלו, ב-scope `test`.
 
 ומה קורה אם מריצים את ה-jar בלי Maven?
 
@@ -137,7 +138,7 @@ Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/kafka/clie
 Caused by: java.lang.ClassNotFoundException: org.apache.kafka.clients.producer.ProducerRecord
 ```
 
-ה-jar שלנו מכיל רק את המחלקה שלנו. כש-Maven מריץ את `App`, הוא בונה classpath עם כל ה-jar-ים מ-`.m2`. כשאנחנו מריצים `java` לבד, אף אחד לא אומר ל-JVM איפה Kafka נמצאת. ושימו לב ש-`Hello World!` הספיק להיות מודפס לפני הקריסה: ה-JVM טוען מחלקה רק ברגע שצריך אותה לראשונה. איך מוסרים תוכנית כזו למחשב אחר? בשתי דרכים: תיקייה של jar-ים ליד ה-jar שלנו ([[#ex-1-7|דוגמה 1.7]]), או jar אחד שמכיל הכול ([[01-maven/10-aggregation#ex-1-14|דוגמה 1.14]]).
+ה-jar שלנו מכיל רק את המחלקה שלנו. כש-Maven מריץ את `App`, הוא בונה classpath עם כל ה-jar-ים מ-`.m2`. כשאנחנו מריצים `java` לבד, אף אחד לא אומר ל-JVM איפה Kafka נמצאת. ושימו לב ש-`Hello World!` הספיק להיות מודפס לפני הקריסה: ה-JVM טוען מחלקה רק ברגע שצריך אותה לראשונה. איך מוסרים תוכנית כזו למחשב אחר? בשתי דרכים: תיקייה של jar-ים ליד ה-jar שלנו ([[#ex-1-7|דוגמה 1.7]]), או jar אחד שמכיל הכול ([[maven/10-aggregation#ex-1-14|דוגמה 1.14]]).
 
 > [!tip] טיפ: הוספת תלות מתוך IntelliJ
 > ב-`pom.xml` לוחצים <kbd>⌘</kbd><kbd>N</kbd> ← **Dependency**, מחפשים `kafka-clients` ובוחרים גרסה. אחרי כל שינוי ב-POM לוחצים <kbd>⇧</kbd><kbd>⌘</kbd><kbd>I</kbd> (Load Maven Changes), ואז הספרייה מופיעה תחת **External Libraries** בעץ הפרויקט.
@@ -168,7 +169,7 @@ com.my.company:my-app:1.0:unix
 </plugin>
 ```
 
-לפי הערות הדובר, אפשר להוסיף classifier גם דרך plugins אחרים של אריזה, כמו `assembly` ו-`shade` (נראה את assembly [[01-maven/10-aggregation#ex-1-14|בדוגמה 1.14]]).
+לפי הערות הדובר, אפשר להוסיף classifier גם דרך plugins אחרים של אריזה, כמו `assembly` ו-`shade` (נראה את assembly [[maven/10-aggregation#ex-1-14|בדוגמה 1.14]]).
 
 **ואיך משתמשים ב-classifier?** כשמצהירים על תלות, ה-classifier מופיע **אחרי ה-version**, וכך לוקחים את התוצר הרלוונטי מתוך כמה תוצרים עם אותו GAV:
 
@@ -220,9 +221,9 @@ ___
 [INFO] Installing .../target/hello-world-1.0-SNAPSHOT-test.jar to ~/.m2/repository/mta/patmal/maven/hello-world/1.0-SNAPSHOT/hello-world-1.0-SNAPSHOT-test.jar
 ```
 
-ה-jar plugin רץ פעמיים באותו שלב. את `default-jar` לא כתבנו בכלל: הוא קיים תמיד כשה-packaging הוא `jar`, כמו שראינו [[01-maven/04-lifecycle#ex-1-2|בדוגמה 1.2]]. אנחנו רק הוספנו לידו execution נוסף. וה-`<configuration>` כתוב **בתוך** ה-execution שלנו, ולכן הוא חל רק עליו, וה-jar הרגיל נשאר בלי classifier. שני הקבצים הותקנו אחד ליד השני באותה תיקייה ב-`.m2`, וה-classifier הוא הסיומת שמבדילה ביניהם.
+ה-jar plugin רץ פעמיים באותו שלב. את `default-jar` לא כתבנו בכלל: הוא קיים תמיד כשה-packaging הוא `jar`, כמו שראינו [[maven/04-lifecycle#ex-1-2|בדוגמה 1.2]]. אנחנו רק הוספנו לידו execution נוסף. וה-`<configuration>` כתוב **בתוך** ה-execution שלנו, ולכן הוא חל רק עליו, וה-jar הרגיל נשאר בלי classifier. שני הקבצים הותקנו אחד ליד השני באותה תיקייה ב-`.m2`, וה-classifier הוא הסיומת שמבדילה ביניהם.
 
-כאן התוכן של שני ה-jar-ים זהה, כי זו רק הדגמה של המנגנון. בעולם האמיתי classifier מסמן תוכן אחר: `sources` לקוד המקור, `javadoc` לתיעוד, או `jar-with-dependencies` ל-jar שמכיל גם את כל התלויות (נייצר כזה [[01-maven/10-aggregation#ex-1-14|בדוגמה 1.14]]). ומי שרוצה דווקא את הקובץ עם ה-classifier מוסיף אותו להצהרה על התלות:
+כאן התוכן של שני ה-jar-ים זהה, כי זו רק הדגמה של המנגנון. בעולם האמיתי classifier מסמן תוכן אחר: `sources` לקוד המקור, `javadoc` לתיעוד, או `jar-with-dependencies` ל-jar שמכיל גם את כל התלויות (נייצר כזה [[maven/10-aggregation#ex-1-14|בדוגמה 1.14]]). ומי שרוצה דווקא את הקובץ עם ה-classifier מוסיף אותו להצהרה על התלות:
 
 ```xml
 <dependency>
@@ -490,7 +491,7 @@ cd ~/delivery && java -jar hello-world-1.0-SNAPSHOT.jar
 > junit-platform-commons-1.11.0.jar  snappy-java-1.1.10.7.jar
 > kafka-clients-4.1.1.jar            zstd-jni-1.5.6-10.jar
 > ```
-> בברירת מחדל `copy-dependencies` מעתיק תלויות מכל ה-scopes, גם `test`. ה-manifest כן חכם יותר, ו-`Class-Path` כולל רק את מה שצריך בזמן ריצה, אבל אין סיבה לשלוח ללקוח ספריות של בדיקות. מוסיפים ל-`<configuration>` של ה-execution את `<includeScope>runtime</includeScope>`, ונשארים רק חמשת ה-jar-ים של Kafka. נעשה את זה [[01-maven/08-properties#ex-1-10|בדוגמה 1.10]].
+> בברירת מחדל `copy-dependencies` מעתיק תלויות מכל ה-scopes, גם `test`. ה-manifest כן חכם יותר, ו-`Class-Path` כולל רק את מה שצריך בזמן ריצה, אבל אין סיבה לשלוח ללקוח ספריות של בדיקות. מוסיפים ל-`<configuration>` של ה-execution את `<includeScope>runtime</includeScope>`, ונשארים רק חמשת ה-jar-ים של Kafka. נעשה את זה [[maven/08-properties#ex-1-10|בדוגמה 1.10]].
 
 ___
 
@@ -553,7 +554,7 @@ world-reader/
 </countries>
 ```
 
-ב-POM, ה-goal `xjc` של ה-plugin מחובר לשלב `generate-sources`. זה אחד השלבים הפנימיים של ה-Default Lifecycle (התכלכלים הבהירים בתמונה [[01-maven/04-lifecycle#4.3 ה-Default Lifecycle|שבסעיף 4.3]]), שמגיע לפני `compile` בדיוק בשביל מקרים כאלה:
+ב-POM, ה-goal `xjc` של ה-plugin מחובר לשלב `generate-sources`. זה אחד השלבים הפנימיים של ה-Default Lifecycle (התכלכלים הבהירים בתמונה [[maven/04-lifecycle#4.3 ה-Default Lifecycle|שבסעיף 4.3]]), שמגיע לפני `compile` בדיוק בשביל מקרים כאלה:
 
 ```xml
 <plugin>
@@ -757,7 +758,7 @@ target/generated-sources/jaxb/mta/patmal/maven/generated/
 >
 > כל אלמנט בסכמה הפך לשדה, ה-attribute הפך לשדה עם `@XmlAttribute`, ו-`city`, שיכול להופיע כמה פעמים, הפך ל-`List<String>`. האנוטציות האלה הן מה ש-JAXB קורא בזמן ריצה כדי לדעת איך למפות XML לאובייקט.
 
-שימו לב גם לשתי התלויות. הקוד שלנו מדבר רק עם ה-API של JAXB (`jakarta.xml.bind-api`), אז רק הוא צריך להיות זמין בקומפילציה. המימוש (`jaxb-runtime`) נדרש רק כשהתוכנית רצה, ולכן הוא ב-scope `runtime`. זו בדיוק ההפרדה בין API למימוש שנפגוש [[01-maven/07-conflicts-and-scopes#6.9 Scopes — מתי תלות זמינה|בסעיף 6.9]]. ומה קורה אם שוכחים את המימוש? הקומפילציה עוברת, וההרצה נכשלת:
+שימו לב גם לשתי התלויות. הקוד שלנו מדבר רק עם ה-API של JAXB (`jakarta.xml.bind-api`), אז רק הוא צריך להיות זמין בקומפילציה. המימוש (`jaxb-runtime`) נדרש רק כשהתוכנית רצה, ולכן הוא ב-scope `runtime`. זו בדיוק ההפרדה בין API למימוש שנפגוש [[maven/07-conflicts-and-scopes#6.9 Scopes — מתי תלות זמינה|בסעיף 6.9]]. ומה קורה אם שוכחים את המימוש? הקומפילציה עוברת, וההרצה נכשלת:
 
 ```text
 jakarta.xml.bind.JAXBException: Implementation of Jakarta XML Binding-API has not been found on module path or classpath.

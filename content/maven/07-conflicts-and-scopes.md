@@ -1,6 +1,7 @@
 ---
 title: "התנגשויות, Exclusion ו־Scopes"
 group: "Maven"
+topic: 1
 description: "המסלול הקצר מנצח, חיתוך ענף עם Exclusion, ה־Scopes ותלויות Optional."
 exercises:
   - n: "1.9"
@@ -221,7 +222,7 @@ mta.patmal.maven:conflicts:jar:1.0-SNAPSHOT
 
 שתי שאלות מהמצגת שמובילות אותנו לנושא הבא. ראשונה: **האם אנחנו צריכים את היכולות של JUnit בזמן ריצה?** אחרי שלב ה-`test`? הרי JUnit משמש רק להרצת בדיקות. אין שום סיבה שהוא ייכנס לתוך התוכנה שנשלח ללקוח. שנייה: **אם אנחנו משתמשים בלוגים, אבל התוכנה תותקן על מערכת שכבר יש בה ספריית לוגים** — האם לא נוכל להשתמש בספרייה של המערכת, במקום לארוז עותק משלנו? **כן, אפשר!** Maven מנהל **scope** (היקף) לכל תלות.
 
-Maven מציע כמה scopes לתלויות: `compile` (ברירת המחדל), `provided`, `runtime`, `test`, `system` (שהוצא משימוש — deprecated) ו-`import` (שנגיע אליו [[01-maven/10-aggregation#8.7 סגירת מעגל: scope מסוג import ו-BOM|בסעיף 8.7]]). מגדירים אותו בתגית `<scope>`:
+Maven מציע כמה scopes לתלויות: `compile` (ברירת המחדל), `provided`, `runtime`, `test`, `system` (שהוצא משימוש — deprecated) ו-`import` (שנגיע אליו [[maven/10-aggregation#8.7 סגירת מעגל: scope מסוג import ו-BOM|בסעיף 8.7]]). מגדירים אותו בתגית `<scope>`:
 
 ```xml
 <dependency>

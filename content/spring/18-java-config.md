@@ -1,6 +1,7 @@
 ---
 title: "הגדרות ב-Java עם @Configuration"
 group: "Spring"
+topic: 2
 description: "אנוטציות, @Configuration ו-@Bean, AnnotationConfigApplicationContext, @Import, @Scope, ו-XML מול Java."
 exercises:
   - n: "2.11"
@@ -15,7 +16,7 @@ exercises:
 
 אחרי שלושה פרקים של XML, אפשר להודות: מפתחים לא אוהבים XML. הוא **ארוך מדי** (verbose), עם הרבה תגיות שחוזרות על עצמן, והוא **רחוק מהקוד**: ההגדרות יושבות בקובץ אחד, המחלקות בקובץ אחר, וכל שינוי של שם מחלקה או של setter דורש לזכור לעדכן גם את ה-XML. והקומפיילר לא יעזור לכם לזכור.
 
-לכן Spring מציע דרך נוספת, מבוססת קוד, להגדיר את ה-Beans, בעזרת **אנוטציות** של Java. במפת הדרכים [[02-spring/02-spring-core#2.4 שלוש דרכים להגדיר את Spring|מסעיף 2.4]], אנחנו עוברים עכשיו מ-XML לקוד Java עם `@Configuration`.
+לכן Spring מציע דרך נוספת, מבוססת קוד, להגדיר את ה-Beans, בעזרת **אנוטציות** של Java. במפת הדרכים [[spring/14-spring-core#2.4 שלוש דרכים להגדיר את Spring|מסעיף 2.4]], אנחנו עוברים עכשיו מ-XML לקוד Java עם `@Configuration`.
 
 ## 6.2 אנוטציות בקצרה
 
@@ -84,7 +85,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-2-11">דוגמה 2.11 — מ-XML ל-@Configuration</h4>
 
-ניקח את `EmailSender` ואת `OrderService` [[02-spring/03-xml-beans#ex-2-5|מדוגמה 2.5]], בלי לשנות בהם כלום, ונגדיר אותם הפעם בקוד Java. זה היה ה-XML:
+ניקח את `EmailSender` ואת `OrderService` [[spring/15-xml-beans#ex-2-5|מדוגמה 2.5]], בלי לשנות בהם כלום, ונגדיר אותם הפעם בקוד Java. זה היה ה-XML:
 
 ```xml
 <bean id="emailSender" class="mta.patmal.spring.xml.EmailSender">
@@ -148,9 +149,9 @@ emailSender : EmailSender
 orderService : OrderService
 ```
 
-ההזמנה יצאה בדיוק כמו [[02-spring/03-xml-beans#ex-2-5|בדוגמה 2.5]]. אבל רשימת ה-Beans מלמדת שלושה דברים.
+ההזמנה יצאה בדיוק כמו [[spring/15-xml-beans#ex-2-5|בדוגמה 2.5]]. אבל רשימת ה-Beans מלמדת שלושה דברים.
 
-הראשון: יש בקונטיינר חמישה Beans שלא הגדרנו, כולם של Spring עצמו. אחד מהם הוא ה-`CommonAnnotationBeanPostProcessor` [[02-spring/05-lifecycle#5.5 להפעיל את @PostConstruct ו-@PreDestroy|מסעיף 5.5]]. כשעובדים עם `AnnotationConfigApplicationContext` הוא נרשם לבד, ולכן `@PostConstruct` עובד בלי שום הגדרה. לידו יושב `AutowiredAnnotationBeanPostProcessor`, שיטפל ב-`@Autowired`, ו-`ConfigurationClassPostProcessor`, שהוא Bean Factory Post Processor: הוא זה שקורא את מחלקות ה-`@Configuration` והופך כל מתודת `@Bean` להגדרה של Bean. ראו כמה מהיכולות של Spring הן בעצם post processors.
+הראשון: יש בקונטיינר חמישה Beans שלא הגדרנו, כולם של Spring עצמו. אחד מהם הוא ה-`CommonAnnotationBeanPostProcessor` [[spring/17-lifecycle#5.5 להפעיל את @PostConstruct ו-@PreDestroy|מסעיף 5.5]]. כשעובדים עם `AnnotationConfigApplicationContext` הוא נרשם לבד, ולכן `@PostConstruct` עובד בלי שום הגדרה. לידו יושב `AutowiredAnnotationBeanPostProcessor`, שיטפל ב-`@Autowired`, ו-`ConfigurationClassPostProcessor`, שהוא Bean Factory Post Processor: הוא זה שקורא את מחלקות ה-`@Configuration` והופך כל מתודת `@Bean` להגדרה של Bean. ראו כמה מהיכולות של Spring הן בעצם post processors.
 
 השני: `storeConfig` הוא Bean בעצמו, כמו שאמרנו [[#6.3 @Configuration ו-@Bean|בסעיף 6.3]]. ה-id שלו הוא שם המחלקה באות קטנה.
 
@@ -194,7 +195,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-2-12">דוגמה 2.12 — שמות, Scope ו-@Import</h4>
 
-חוזרים לשירותים של [[02-spring/01-why-spring#ex-2-2|דוגמה 2.2]]: `OrderService` ו-`InvoiceService`, ששניהם מקבלים `MessageSender`, ו-`EmailSender` שמדפיס `connected` כשהוא נוצר. מחלקת ההגדרות משתמשת כמעט בכל מה שבטבלה של [[#6.5 עוד יכולות של @Configuration|סעיף 6.5]]:
+חוזרים לשירותים של [[spring/13-why-spring#ex-2-2|דוגמה 2.2]]: `OrderService` ו-`InvoiceService`, ששניהם מקבלים `MessageSender`, ו-`EmailSender` שמדפיס `connected` כשהוא נוצר. מחלקת ההגדרות משתמשת כמעט בכל מה שבטבלה של [[#6.5 עוד יכולות של @Configuration|סעיף 6.5]]:
 
 ```java
 @Configuration
@@ -223,7 +224,7 @@ public class StoreConfig {
 }
 ```
 
-ה-Bean של השולח נקרא עכשיו `mailer`, ולא בשם של המתודה. ‏`@Import` מצרף מחלקת הגדרות שנייה, שמגדירה את עגלת הקניות [[02-spring/04-scope-and-autowire#ex-2-7|מדוגמה 2.7]] כ-prototype:
+ה-Bean של השולח נקרא עכשיו `mailer`, ולא בשם של המתודה. ‏`@Import` מצרף מחלקת הגדרות שנייה, שמגדירה את עגלת הקניות [[spring/16-scope-and-autowire#ex-2-7|מדוגמה 2.7]] כ-prototype:
 
 ```java
 @Configuration
@@ -336,7 +337,7 @@ public class StoreConfig {
 Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'orderService' defined in mta.patmal.spring.configfeatures2.StoreConfig: Unsatisfied dependency expressed through method 'orderService' parameter 0: No qualifying bean of type 'mta.patmal.spring.di.MessageSender' available: expected single matching bean but found 2: emailSender,smsSender
 ```
 
-אותה עמימות [[02-spring/03-xml-beans#ex-2-4|מדוגמה 2.4]], ו-`@Qualifier("smsSender")` על הפרמטר פותר אותה: מבין שני המועמדים, קח את זה ששמו `smsSender`. אותו דבר על השדה `mainSender`, שמבקש את `emailSender`.
+אותה עמימות [[spring/15-xml-beans#ex-2-4|מדוגמה 2.4]], ו-`@Qualifier("smsSender")` על הפרמטר פותר אותה: מבין שני המועמדים, קח את זה ששמו `smsSender`. אותו דבר על השדה `mainSender`, שמבקש את `emailSender`.
 
 עכשיו נריץ את המחלקה בדיוק כמו שהיא כתובה למעלה:
 
@@ -401,7 +402,7 @@ Invoice issued: 250 NIS for dana@mail.com
 | מה אפשר לכתוב | **אקספרסיבי**: תחביר ייעודי לכל יכולת של Spring | **כל לוגיקה** שצריך: תנאים, לולאות, חישובים |
 | ניפוי באגים | קשה, ושגיאות מתגלות רק בזמן ריצה | **אפשר לדבג** את יצירת ה-Beans, והקומפיילר תופס טעויות |
 
-היתרון הגדול של XML הוא שהוא **חיצוני לקוד**: אפשר לשנות חיבור בין Beans בשרת, בלי לקמפל ובלי לבנות מחדש. היתרון הגדול של Java הוא שזה **קוד**: אפשר לשים breakpoint בתוך מתודת `@Bean` ולראות בדיוק איך ה-Bean נבנה, אפשר להשתמש בכל לוגיקה שצריך, והקומפיילר וה-IDE עוזרים בכל צעד. בפועל, בפרויקטים חדשים כמעט כולם בוחרים ב-Java, ואת הגמישות של "לשנות בלי לקמפל" מקבלים מקבצי properties, שנלמד [[02-spring/08-properties|בפרק 20]].
+היתרון הגדול של XML הוא שהוא **חיצוני לקוד**: אפשר לשנות חיבור בין Beans בשרת, בלי לקמפל ובלי לבנות מחדש. היתרון הגדול של Java הוא שזה **קוד**: אפשר לשים breakpoint בתוך מתודת `@Bean` ולראות בדיוק איך ה-Bean נבנה, אפשר להשתמש בכל לוגיקה שצריך, והקומפיילר וה-IDE עוזרים בכל צעד. בפועל, בפרויקטים חדשים כמעט כולם בוחרים ב-Java, ואת הגמישות של "לשנות בלי לקמפל" מקבלים מקבצי properties, שנלמד [[spring/20-properties|בפרק 20]].
 
 > [!לסיכום] לסיכום
 > **אנוטציה** היא סימון על קוד, שפריימוורקים קוראים ב-reflection ופועלים לפיו. מחלקה עם **`@Configuration`** היא המקבילה של קובץ XML (והיא עצמה Bean), וכל מתודה ציבורית עם **`@Bean`** מגדירה Bean: הטיפוס הוא ערך ההחזרה, וה-id הוא שם המתודה. יוצרים את הקונטיינר עם **`AnnotationConfigApplicationContext`**, ומשם הכול זהה. כל יכולת של XML קיימת גם כאן: ‏`@Lazy`, ‏`@Scope`, ‏`@Bean(name, initMethod, destroyMethod)`, ‏`@Import`, ‏`@Autowired`, ופרמטרים של מתודות `@Bean`. Bean Factory Post Processor מגדירים במתודה **`static`**. XML חיצוני לקוד, Java ניתן לדיבוג ומאפשר כל לוגיקה.

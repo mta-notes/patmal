@@ -1,6 +1,7 @@
 ---
 title: "הגדרת Beans ב-XML"
 group: "Spring"
+topic: 2
 description: "קובץ ההגדרות, getBean, Setter ו-Constructor Injection, ref, Bean אנונימי ואוספים."
 exercises:
   - n: "2.4"
@@ -30,7 +31,7 @@ exercises:
 
 כמו ב-`pom.xml`, את שורות ה-`xmlns` וה-`schemaLocation` אף אחד לא כותב בעל-פה: מעתיקים אותן מקובץ קיים או מהתיעוד של Spring. הן מצביעות על ה-XSD של Spring, וזה מה שמאפשר ל-IntelliJ להשלים תגיות ולסמן טעויות, ול-Spring לבדוק שהקובץ תקין לפני שהוא מתחיל ליצור Beans.
 
-כל `<bean>` מתאים לקוד Java מסוים: ה-`class` אומר ל-Spring איזו מחלקה ליצור (ב-reflection, כמו שראינו [[02-spring/02-spring-core#2.5 Reflection: איך Spring עושה את זה|בסעיף 2.5]]), וה-`id` הוא השם שבו נבקש אותו אחר כך. את הקובץ שמים בדרך כלל ב-`src/main/resources`, וככה הוא נכנס ל-classpath ו-Spring יכול למצוא אותו.
+כל `<bean>` מתאים לקוד Java מסוים: ה-`class` אומר ל-Spring איזו מחלקה ליצור (ב-reflection, כמו שראינו [[spring/14-spring-core#2.5 Reflection: איך Spring עושה את זה|בסעיף 2.5]]), וה-`id` הוא השם שבו נבקש אותו אחר כך. את הקובץ שמים בדרך כלל ב-`src/main/resources`, וככה הוא נכנס ל-classpath ו-Spring יכול למצוא אותו.
 
 ## 3.2 לשלוף Bean מה-Application Context
 
@@ -93,7 +94,7 @@ EmailSender: connected to smtp.mystore.com
 Same object? true
 ```
 
-שימו לב שביקשנו `MessageSender`, ממשק, ולא `EmailSender`. ‏Spring מצא את ה-Bean היחיד שמממש אותו. ו-`true` בשורה האחרונה אומר ששתי הבקשות החזירו **אותו אובייקט**. למה? נגיע לזה [[02-spring/04-scope-and-autowire#4.1 Scope: כמה מופעים יש ל-Bean|בסעיף 4.1]].
+שימו לב שביקשנו `MessageSender`, ממשק, ולא `EmailSender`. ‏Spring מצא את ה-Bean היחיד שמממש אותו. ו-`true` בשורה האחרונה אומר ששתי הבקשות החזירו **אותו אובייקט**. למה? נגיע לזה [[spring/16-scope-and-autowire#4.1 Scope: כמה מופעים יש ל-Bean|בסעיף 4.1]].
 
 ומה Spring עושה מאחורי הקלעים? הוא כותב את זה ללוג, רק שכברירת מחדל לא רואים כלום. Spring 7 כותב ללוג דרך Apache Commons Logging, שמזהה לבד איזו ספריית לוגים יש בפרויקט. נוסיף ל-`pom.xml` את Log4j 2:
 
@@ -165,7 +166,7 @@ Exception in thread "main" org.springframework.beans.factory.NoUniqueBeanDefinit
 
 ה-`name` הוא שם ה"שדה" שיש לו setter במחלקה. אם כתוב `name="freeAbove"`, Spring מצפה למצוא מתודה בשם `setFreeAbove(...)`, עם אות ראשונה גדולה אחרי ה-`set`. וה-`value` הוא הערך שיועבר ל-setter. שימו לב שב-XML הכול מחרוזות, אבל Spring **ממיר את הערך לטיפוס הנכון** לבד: `"200"` יהפוך ל-`int` אם ה-setter מקבל `int`, ו-`"EXPRESS"` יהפוך לערך של enum אם ה-setter מקבל enum.
 
-וזה הזמן לזכור את [[02-spring/02-spring-core#2.5 Reflection: איך Spring עושה את זה|סעיף 2.5]]: Spring מסתמך על **התאמה בין שמות של מתודות**. אין שום קשר בין `name="freeAbove"` לבין שם השדה הפרטי בתוך המחלקה. מה שקובע הוא שיש מתודה בשם `setFreeAbove`. וכיוון שזה קורה ב-reflection, טעות הקלדה בשם לא תיתפס בקומפילציה, אלא רק כשהאפליקציה עולה.
+וזה הזמן לזכור את [[spring/14-spring-core#2.5 Reflection: איך Spring עושה את זה|סעיף 2.5]]: Spring מסתמך על **התאמה בין שמות של מתודות**. אין שום קשר בין `name="freeAbove"` לבין שם השדה הפרטי בתוך המחלקה. מה שקובע הוא שיש מתודה בשם `setFreeAbove`. וכיוון שזה קורה ב-reflection, טעות הקלדה בשם לא תיתפס בקומפילציה, אלא רק כשהאפליקציה עולה.
 
 ## 3.4 Constructor Injection
 
@@ -335,7 +336,7 @@ Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependen
 
 (לפני השורה הזו Spring כותב את אותה הודעה גם ללוג, בשורה שמתחילה ב-`WARN`. בכל השגיאות של עליית הקונטיינר מכאן והלאה אשמיט אותה, ואת ה-stack trace, ואשאיר רק את השורה של ה-exception.) ‏Spring ניסה להכניס את `"smtp.mystore.com"` לפרמטר השני, ה-`int`. כלומר הוא **התעלם מה-`name`** והלך לפי הסדר. למה? כי שמות של פרמטרים לא נשמרים ב-bytecode כברירת מחדל: הקומפיילר זורק אותם, ו-Spring, שעובד ב-reflection, פשוט לא יודע איך קוראים לפרמטרים של ה-constructor. מה שגרם לגרסה הקודמת לעבוד הוא שבמקרה כתבנו את הארגומנטים בסדר הנכון.
 
-הפתרון הוא להגיד לקומפיילר לשמור את השמות, עם הדגל `-parameters`. ב-Maven זה property אחד ב-`pom.xml` (וזו הסיבה שהוספנו אותו כבר [[02-spring/02-spring-core#2.6 איך מוסיפים את Spring לפרויקט|בסעיף 2.6]]):
+הפתרון הוא להגיד לקומפיילר לשמור את השמות, עם הדגל `-parameters`. ב-Maven זה property אחד ב-`pom.xml` (וזו הסיבה שהוספנו אותו כבר [[spring/14-spring-core#2.6 איך מוסיפים את Spring לפרויקט|בסעיף 2.6]]):
 
 ```xml
 <properties>
@@ -354,7 +355,7 @@ Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependen
 Exception in thread "main" org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'orderService' defined in class path resource [injection-beans.xml]: Invalid property 'shippingfee' of bean class [mta.patmal.spring.xml.OrderService]: Bean property 'shippingfee' is not writable or has an invalid setter method. Did you mean 'shippingFee'?
 ```
 
-Spring חיפש מתודה בשם `setShippingfee`, לא מצא, ואפילו הציע את השם הנכון. וזה קרה כשהאפליקציה עלתה, לא כשמישהו ניסה לבצע הזמנה. זה ה-fail fast שנדבר עליו [[02-spring/04-scope-and-autowire#4.5 אתחול עצל (Lazy Initialization)|בסעיף 4.5]].
+Spring חיפש מתודה בשם `setShippingfee`, לא מצא, ואפילו הציע את השם הנכון. וזה קרה כשהאפליקציה עלתה, לא כשמישהו ניסה לבצע הזמנה. זה ה-fail fast שנדבר עליו [[spring/16-scope-and-autowire#4.5 אתחול עצל (Lazy Initialization)|בסעיף 4.5]].
 
 ## 3.8 אוספים (Collections)
 

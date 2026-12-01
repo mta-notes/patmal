@@ -1,6 +1,7 @@
 ---
 title: "Properties"
 group: "Spring"
+topic: 2
 description: "משתני סביבה ו-system properties, Environment ו-PropertySource, @PropertySource, @Value ו-PropertySourcesPlaceholderConfigurer."
 exercises:
   - n: "2.18"
@@ -205,7 +206,7 @@ public StoreInfo(@Value("${store.name}") String name) {
 
 ## 8.6 PropertySourcesPlaceholderConfigurer
 
-אז איך ומתי Spring מחשב את הביטוי `${...}` ומחליף אותו בערך? מאחורי הקלעים עובד Bean Factory Post Processor מיוחד בשם **`PropertySourcesPlaceholderConfigurer`**. זוכרים את [[02-spring/05-lifecycle#5.7 Bean Factory Post Processor|סעיף 5.7]]? זה בדיוק ה-BFPP המפורסם שהבטחנו: הוא רץ על ההגדרות לפני שנוצרים ה-Beans, ומחליף כל `${...}` בערך מה-Environment. ובדיוק כמו כל Bean Factory Post Processor, מגדירים אותו במתודה `static`:
+אז איך ומתי Spring מחשב את הביטוי `${...}` ומחליף אותו בערך? מאחורי הקלעים עובד Bean Factory Post Processor מיוחד בשם **`PropertySourcesPlaceholderConfigurer`**. זוכרים את [[spring/17-lifecycle#5.7 Bean Factory Post Processor|סעיף 5.7]]? זה בדיוק ה-BFPP המפורסם שהבטחנו: הוא רץ על ההגדרות לפני שנוצרים ה-Beans, ומחליף כל `${...}` בערך מה-Environment. ובדיוק כמו כל Bean Factory Post Processor, מגדירים אותו במתודה `static`:
 
 ```java
 @Bean
@@ -398,7 +399,7 @@ public class ShippingSettings implements Settings {
 }
 ```
 
-מי ממלא אותה? Bean Post Processor, כמו [[02-spring/05-lifecycle#5.6 Bean Post Processor|בסעיף 5.6]]. הוא רץ על כל Bean, וכשהוא פוגש Bean שמממש `Settings`, הוא עובר על כל ה-properties שלו (במובן של Java Beans: זוגות של getter ו-setter), בונה לכל אחד מפתח מהקידומת ומהשם (‏`shipping.freeAbove`), ואם יש מפתח כזה ב-Environment, הוא מכניס את הערך. כדי לקבל את ה-Environment, הוא מממש `EnvironmentAware`, עוד ממשק Aware [[02-spring/05-lifecycle#5.2 Aware: Bean שרוצה לדעת דברים על Spring|מסעיף 5.2]]:
+מי ממלא אותה? Bean Post Processor, כמו [[spring/17-lifecycle#5.6 Bean Post Processor|בסעיף 5.6]]. הוא רץ על כל Bean, וכשהוא פוגש Bean שמממש `Settings`, הוא עובר על כל ה-properties שלו (במובן של Java Beans: זוגות של getter ו-setter), בונה לכל אחד מפתח מהקידומת ומהשם (‏`shipping.freeAbove`), ואם יש מפתח כזה ב-Environment, הוא מכניס את הערך. כדי לקבל את ה-Environment, הוא מממש `EnvironmentAware`, עוד ממשק Aware [[spring/17-lifecycle#5.2 Aware: Bean שרוצה לדעת דברים על Spring|מסעיף 5.2]]:
 
 ```java
 @Component

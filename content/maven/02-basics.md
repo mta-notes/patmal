@@ -1,6 +1,7 @@
 ---
 title: "התקנה ומושגי יסוד"
 group: "Maven"
+topic: 1
 description: "התקנה, Convention over Configuration, מבנה התיקיות, POM, GAV, סוגי אריזה ו־Archetype."
 exercises:
   - n: "1.1"
@@ -13,7 +14,7 @@ exercises:
 
 ![[maven-install-folder.png|260]]
 
-אחרי שפותחים את הקובץ, מקבלים תיקייה עם כמה תת-תיקיות. תיקיית `bin` מכילה את **קובץ ההרצה היחיד** של Maven, שנקרא `mvn`. תיקיית `conf` מכילה את קובץ ההגדרות הגלובלי `settings.xml` (נדבר עליו [[01-maven/03-repositories|בפרק 3]]). תיקיית `lib` מכילה את כל ה-jar-ים ש-Maven עצמו בנוי מהם (זוכרים? Maven כתוב ב-Java), ותיקיית `boot` מכילה את מה שצריך כדי להרים אותו.
+אחרי שפותחים את הקובץ, מקבלים תיקייה עם כמה תת-תיקיות. תיקיית `bin` מכילה את **קובץ ההרצה היחיד** של Maven, שנקרא `mvn`. תיקיית `conf` מכילה את קובץ ההגדרות הגלובלי `settings.xml` (נדבר עליו [[maven/03-repositories|בפרק 3]]). תיקיית `lib` מכילה את כל ה-jar-ים ש-Maven עצמו בנוי מהם (זוכרים? Maven כתוב ב-Java), ותיקיית `boot` מכילה את מה שצריך כדי להרים אותו.
 
 כדי ש-`mvn` יהיה זמין מכל מקום בטרמינל, צריך להגדיר משתני סביבה. לפי המצגת מגדירים `M2_HOME` שמצביע על תיקיית ה-Maven, ומוסיפים ל-`Path` את התיקייה `bin` שלו. ככה, כשתקלידו `mvn` בכל תיקייה שהיא, מערכת ההפעלה תדע איפה למצוא אותו.
 
@@ -118,7 +119,7 @@ my-app/                     <- project home
 
 שלושה חלקים, שלושה רעיונות. החלק הראשון **מזהה את הפרויקט** — group, artifact, version. החלק השני אומר "**אני רוצה לקבל jar** מהקבצים האלה" — שימו לב, זה ה**מה**. Maven כבר אמור לדעת **איך** להשיג את זה. זה הסגנון הדקלרטיבי. והחלק השלישי אומר "**הפרויקט שלי תלוי ב-junit**" — ו-Maven יביא את junit מהאינטרנט וישים אותו ב-classpath בשבילנו. גם פה, זה ה**איך** ש-Maven לוקח על עצמו.
 
-ומה זה ה-`modelVersion` הזה עם `4.0.0`? נחזור אליו [[01-maven/09-multi-module#8.3 ה-Super POM|בסעיף 8.3]], כשנדבר על ה-Super POM. כרגע תתייחסו אליו כחלק קבוע שתמיד מופיע.
+ומה זה ה-`modelVersion` הזה עם `4.0.0`? נחזור אליו [[maven/09-multi-module#8.3 ה-Super POM|בסעיף 8.3]], כשנדבר על ה-Super POM. כרגע תתייחסו אליו כחלק קבוע שתמיד מופיע.
 
 > [!tip] טיפ
 > אף אחד לא כותב את שורות ה-`xmlns` וה-`schemaLocation` בעל-פה. הן מגיעות מה-archetype ([[#2.7 Archetype — תבנית לפרויקט חדש|סעיף 2.7]]) או מ-IntelliJ. מה שכן חשוב להן — הן מאפשרות ל-IntelliJ להשלים לכם אוטומטית תגיות בתוך ה-POM, ולסמן באדום תגיות שלא קיימות.
@@ -139,7 +140,7 @@ org.springframework:spring-core:4.1-RELEASE
 
 כאן `org.springframework` הוא הקבוצה (החברה), `spring-core` הוא התוצר, ו-`4.1-RELEASE` היא הגרסה.
 
-אפשר לחשוב על GAV כמו על כתובת דואר: עיר, רחוב ומספר בית. העיר לבדה לא מספיקה, גם הרחוב לבד לא — רק שלושתם ביחד מזהים בית אחד בדיוק בכל העולם. [[01-maven/03-repositories|בפרק 3]] נראה שזו לא רק אנלוגיה: GAV ממש הופך לנתיב של תיקיות במחשב.
+אפשר לחשוב על GAV כמו על כתובת דואר: עיר, רחוב ומספר בית. העיר לבדה לא מספיקה, גם הרחוב לבד לא — רק שלושתם ביחד מזהים בית אחד בדיוק בכל העולם. [[maven/03-repositories|בפרק 3]] נראה שזו לא רק אנלוגיה: GAV ממש הופך לנתיב של תיקיות במחשב.
 
 ## 2.6 Packaging — סוג האריזה
 
@@ -152,7 +153,7 @@ Maven תומך ברשימה ארוכה של סוגי אריזה, ואת הסוג
 <packaging>war</packaging>
 ```
 
-כמה סוגים מוכרים: **`jar`** — ארכיון Java רגיל, ספרייה או אפליקציה. **`war`** (Web ARchive) — אפליקציית ווב שמתקינים על שרת כמו Tomcat. **`ear`** (Enterprise ARchive) — חבילה ארגונית שמאגדת כמה מודולים (למשל כמה war-ים ו-jar-ים) לשרתי Java EE. **`pom`** — מודול שאין בו קוד בכלל, רק POM. זה נשמע מוזר עכשיו, אבל זה סוג חשוב מאוד שנחזור אליו [[01-maven/09-multi-module#8.2 ירושה (Inheritance)|בסעיף 8.2]] (ירושה) [[01-maven/10-aggregation#8.5 Aggregation|ובסעיף 8.5]] (Aggregation). **`maven-plugin`** — מודול שהוא בעצמו plugin של Maven. ו-**`rar`** (Resource Adapter Archive) — סוג נדיר יחסית, לחיבור שרתי Java EE למערכות חיצוניות.
+כמה סוגים מוכרים: **`jar`** — ארכיון Java רגיל, ספרייה או אפליקציה. **`war`** (Web ARchive) — אפליקציית ווב שמתקינים על שרת כמו Tomcat. **`ear`** (Enterprise ARchive) — חבילה ארגונית שמאגדת כמה מודולים (למשל כמה war-ים ו-jar-ים) לשרתי Java EE. **`pom`** — מודול שאין בו קוד בכלל, רק POM. זה נשמע מוזר עכשיו, אבל זה סוג חשוב מאוד שנחזור אליו [[maven/09-multi-module#8.2 ירושה (Inheritance)|בסעיף 8.2]] (ירושה) [[maven/10-aggregation#8.5 Aggregation|ובסעיף 8.5]] (Aggregation). **`maven-plugin`** — מודול שהוא בעצמו plugin של Maven. ו-**`rar`** (Resource Adapter Archive) — סוג נדיר יחסית, לחיבור שרתי Java EE למערכות חיצוניות.
 
 ומה קורה אם לא כותבים `<packaging>` בכלל? אז נכנס CoC: **ברירת המחדל היא `jar`**. וגם לשם של קובץ ה-jar הסופי יש ברירת מחדל:
 
@@ -358,10 +359,10 @@ public class AppTest {
 > </project>
 > ```
 
-ב-POM הזה כבר יש דברים שנלמד רק בהמשך, אז אל תיבהלו. ה-GAV הוא מה שנתנו בפקודה, ואין `<packaging>`, כלומר `jar`. ה-property `maven.compiler.release` אומר לקומפיילר לקמפל ל-Java 17 (זה ה-`javaCompilerVersion` מהפלט), [[01-maven/05-plugins#ex-1-4|ובדוגמה 1.4]] נעבור ל-21. הבלוק `dependencyManagement` מייבא את ה-BOM של JUnit, ולכן לשתי התלויות של JUnit אין `<version>`: את זה נבין [[01-maven/10-aggregation#8.7 סגירת מעגל: scope מסוג import ו-BOM|בסעיף 8.7]]. והבלוק `pluginManagement` נועל את הגרסאות של ה-plugins הסטנדרטיים, כדי שהבנייה לא תשתנה כשמשדרגים את Maven עצמו. זה אותו רעיון כמו ה-Dependency Management [[01-maven/10-aggregation#8.6 Dependency Management|שבסעיף 8.6]], רק ל-plugins.
+ב-POM הזה כבר יש דברים שנלמד רק בהמשך, אז אל תיבהלו. ה-GAV הוא מה שנתנו בפקודה, ואין `<packaging>`, כלומר `jar`. ה-property `maven.compiler.release` אומר לקומפיילר לקמפל ל-Java 17 (זה ה-`javaCompilerVersion` מהפלט), [[maven/05-plugins#ex-1-4|ובדוגמה 1.4]] נעבור ל-21. הבלוק `dependencyManagement` מייבא את ה-BOM של JUnit, ולכן לשתי התלויות של JUnit אין `<version>`: את זה נבין [[maven/10-aggregation#8.7 סגירת מעגל: scope מסוג import ו-BOM|בסעיף 8.7]]. והבלוק `pluginManagement` נועל את הגרסאות של ה-plugins הסטנדרטיים, כדי שהבנייה לא תשתנה כשמשדרגים את Maven עצמו. זה אותו רעיון כמו ה-Dependency Management [[maven/10-aggregation#8.6 Dependency Management|שבסעיף 8.6]], רק ל-plugins.
 
 > [!שימו לב] שימו לב: בלי `-DarchetypeVersion` מקבלים archetype ישן מאוד
-> במצב הלא אינטראקטיבי, כשלא מציינים גרסה, Maven לקח את גרסה 1.0 של ה-archetype, ומודיע על זה בשורה `creating project from Old (1.x) Archetype: maven-archetype-quickstart:1.0`. ה-POM שיוצא ממנה תלוי ב-JUnit 3.8.1, ואין בו שום הגדרה של גרסת Java. במצב האינטראקטיבי Maven מציע לבחור גרסה, וברירת המחדל שם היא האחרונה, ולכן מי שעובר על השאלות אחת-אחת לא נתקל בזה. הפקודה [[#2.7 Archetype — תבנית לפרויקט חדש|שבסעיף 2.7]] והפתרון של תרגיל א' [[01-maven/05-plugins#5.5 תרגול: פרויקט Maven ראשון|בסעיף 5.5]] כתובים בלי הדגל, אז כדאי להוסיף להם `-DarchetypeVersion=1.5`.
+> במצב הלא אינטראקטיבי, כשלא מציינים גרסה, Maven לקח את גרסה 1.0 של ה-archetype, ומודיע על זה בשורה `creating project from Old (1.x) Archetype: maven-archetype-quickstart:1.0`. ה-POM שיוצא ממנה תלוי ב-JUnit 3.8.1, ואין בו שום הגדרה של גרסת Java. במצב האינטראקטיבי Maven מציע לבחור גרסה, וברירת המחדל שם היא האחרונה, ולכן מי שעובר על השאלות אחת-אחת לא נתקל בזה. הפקודה [[#2.7 Archetype — תבנית לפרויקט חדש|שבסעיף 2.7]] והפתרון של תרגיל א' [[maven/05-plugins#5.5 תרגול: פרויקט Maven ראשון|בסעיף 5.5]] כתובים בלי הדגל, אז כדאי להוסיף להם `-DarchetypeVersion=1.5`.
 
 > [!לסיכום] לסיכום
 > מתקינים Maven על ידי פתיחת zip (או `brew install maven` ב-Mac) והוספת `bin` ל-PATH. העיקרון המרכזי הוא **CoC** — ברירות מחדל לכל דבר, שאפשר לדרוס כשצריך. כל פרויקט Maven הוא **מודול** עם מבנה תיקיות קבוע (`src/main/java`, `src/test/java`, `target`) ו-**`pom.xml` אחד** שמתאר אותו. כל מודול מזוהה בצורה ייחודית על ידי **GAV**, האריזה שלו נקבעת ב-`<packaging>` (ברירת מחדל `jar`), ואת השלד של פרויקט חדש מייצרים בעזרת **archetype**.

@@ -1,6 +1,7 @@
 ---
 title: "Beans עצמאיים עם @Component"
 group: "Spring"
+topic: 2
 description: "@Component ו-@ComponentScan, @Autowired על שדות, setters, constructors ואוספים, stereotypes ו-@Resource."
 exercises:
   - n: "2.14"
@@ -17,7 +18,7 @@ exercises:
 
 `@Configuration` פתר את הבעיות של XML, אבל יש לו כמה "מחירים" משלו. קודם כול, **צריך לעשות `new` לכל אובייקט בעצמנו**: כל Bean הוא מתודה שבונה אותו ידנית ומחברת לו את התלויות. ושנית, **כל האובייקטים מרוכזים במקום אחד**: מחלקת ההגדרות יודעת על כל מחלקה במערכת, וכל מחלקה חדשה דורשת לפתוח אותה ולהוסיף מתודה.
 
-לכן Spring מציע דרך שלישית, גם היא מבוססת קוד: **לסמן את המחלקות עצמן** כ-Beans, ולוותר (או לפחות לצמצם מאוד) על המקום המרכזי שבו מצהירים על Beans. במפה [[02-spring/02-spring-core#2.4 שלוש דרכים להגדיר את Spring|מסעיף 2.4]], זה השלב האחרון: Java עם `@Component`.
+לכן Spring מציע דרך שלישית, גם היא מבוססת קוד: **לסמן את המחלקות עצמן** כ-Beans, ולוותר (או לפחות לצמצם מאוד) על המקום המרכזי שבו מצהירים על Beans. במפה [[spring/14-spring-core#2.4 שלוש דרכים להגדיר את Spring|מסעיף 2.4]], זה השלב האחרון: Java עם `@Component`.
 
 ## 7.2 @Component
 
@@ -143,7 +144,7 @@ public class ShoppingCart {
 }
 ```
 
-ומתודות האתחול וההשמדה? כאן אין XML ואין `@Bean` שאפשר לכתוב בו `initMethod`, ולכן משתמשים ב-**`@PostConstruct`** וב-**`@PreDestroy`** ישירות על המתודות. ושימו לב לבונוס: עם `AnnotationConfigApplicationContext` לא צריך להוסיף שום `<context:annotation-config/>`. ה-`CommonAnnotationBeanPostProcessor` נרשם אוטומטית (ראינו אותו ברשימת ה-Beans [[02-spring/06-java-config#ex-2-11|בדוגמה 2.11]]).
+ומתודות האתחול וההשמדה? כאן אין XML ואין `@Bean` שאפשר לכתוב בו `initMethod`, ולכן משתמשים ב-**`@PostConstruct`** וב-**`@PreDestroy`** ישירות על המתודות. ושימו לב לבונוס: עם `AnnotationConfigApplicationContext` לא צריך להוסיף שום `<context:annotation-config/>`. ה-`CommonAnnotationBeanPostProcessor` נרשם אוטומטית (ראינו אותו ברשימת ה-Beans [[spring/18-java-config#ex-2-11|בדוגמה 2.11]]).
 
 ## 7.5 @Autowired
 
@@ -283,7 +284,7 @@ Same cart? false
 Exception in thread "main" org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'checkoutService': Unsatisfied dependency expressed through field 'cart': No qualifying bean of type 'mta.patmal.spring.checkout.cart.ShoppingCart' available: expected at least 1 bean which qualifies as autowire candidate. Dependency annotations: {@org.springframework.beans.factory.annotation.Autowired(required=true)}
 ```
 
-ל-`ShoppingCart` יש `@Component`, אבל Spring לא סרק את ה-package שלה, ולכן מבחינתו היא לא קיימת. ובגלל ש-`@Autowired` הוא חובה כברירת מחדל (`required=true`, כמו שכתוב בסוף ההודעה), Spring נכשל מיד בעלייה. זה שינוי גדול לטובה לעומת `byType` ב-XML, [[02-spring/04-scope-and-autowire#ex-2-8|שבדוגמה 2.8]] פשוט שתק.
+ל-`ShoppingCart` יש `@Component`, אבל Spring לא סרק את ה-package שלה, ולכן מבחינתו היא לא קיימת. ובגלל ש-`@Autowired` הוא חובה כברירת מחדל (`required=true`, כמו שכתוב בסוף ההודעה), Spring נכשל מיד בעלייה. זה שינוי גדול לטובה לעומת `byType` ב-XML, [[spring/16-scope-and-autowire#ex-2-8|שבדוגמה 2.8]] פשוט שתק.
 
 ומה אם נסמן את התלות כאופציונלית, עם אותה סריקה מצומצמת?
 
@@ -428,7 +429,7 @@ flowchart BT
 
 ומבחינת Spring? כל ה-stereotypes **הם גם `@Component`**, ו-Spring מתייחס אליהם בדיוק כמו ל-`@Component`. הם נמצאים ב-component scan, ויוצרים מהם Bean. אז למה לטרוח? כי מומלץ מאוד, ונחשב ל-best practice, להשתמש ב-stereotype הנכון בכל מקום שאפשר. קודם כול, זה **מבטא את הכוונה**: מי שקורא את הקוד מבין מיד מה התפקיד של ה-Bean. ושנית, זה מניח **יסודות לעתיד**: Spring יכול לתת יכולות מיוחדות לסוגים מסוימים של Beans. וזה כבר קורה: Beans עם `@Repository` נהנים היום מ-**exception translation**, כלומר Spring יכול לתרגם שגיאות ספציפיות של מסד הנתונים לשגיאות אחידות משלו.
 
-ועוד הערה: גם **`@Configuration` נחשב ל-`@Component`**. לכן כל מחלקת הגדרות נוצרת כ-Bean בעצמה (כמו שראינו [[02-spring/06-java-config#ex-2-11|בדוגמה 2.11]]), וגם נמצאת ב-component scan.
+ועוד הערה: גם **`@Configuration` נחשב ל-`@Component`**. לכן כל מחלקת הגדרות נוצרת כ-Bean בעצמה (כמו שראינו [[spring/18-java-config#ex-2-11|בדוגמה 2.11]]), וגם נמצאת ב-component scan.
 
 ## 7.8 @Resource (JSR 250)
 
@@ -609,7 +610,7 @@ Israel storefront: 250 ILS
 US storefront:     70 USD
 ```
 
-עכשיו כל חזית קיבלה formatter משלה בהזרקה. ושימו לב שזה עובד כאן כי כל חזית שומרת את ה-formatter שלה ומגדירה אותו פעם אחת. זה בדיוק המקרה ההפוך לעגלה [[02-spring/04-scope-and-autowire#ex-2-7|בדוגמה 2.7]]: שם רצינו עגלה חדשה **בכל שימוש**, וכאן מספיק לנו מופע אחד **לכל משתמש**.
+עכשיו כל חזית קיבלה formatter משלה בהזרקה. ושימו לב שזה עובד כאן כי כל חזית שומרת את ה-formatter שלה ומגדירה אותו פעם אחת. זה בדיוק המקרה ההפוך לעגלה [[spring/16-scope-and-autowire#ex-2-7|בדוגמה 2.7]]: שם רצינו עגלה חדשה **בכל שימוש**, וכאן מספיק לנו מופע אחד **לכל משתמש**.
 
 ## 7.9 השוואה בין שלוש הדרכים
 

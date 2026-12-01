@@ -1,6 +1,7 @@
 ---
 title: "Properties"
 group: "Maven"
+topic: 1
 description: "הגדרה ושימוש, properties מובנים ודריסה משורת הפקודה."
 exercises:
   - n: "1.10"
@@ -51,7 +52,7 @@ ${<property key>}
 
 עכשיו, כדי לעבור לגרסת JUnit אחרת, משנים מקום **אחד**. זה כמו קבועים (`final static`) בקוד Java — רק ל-POM.
 
-ועוד משהו מעניין: ראינו [[01-maven/05-plugins|בפרק 5]] את ה-properties `maven.compiler.source`, `maven.compiler.target` ו-`maven.compiler.release`. אלה properties "מיוחדים" — לא ה-POM שלכם משתמש בהם, אלא ה-compiler plugin קורא אותם ישירות כברירת מחדל לפרמטרים שלו. הרבה plugins עובדים ככה, וזה מה שמאפשר לשנות התנהגות של plugin בלי לגעת בבלוק שלו.
+ועוד משהו מעניין: ראינו [[maven/05-plugins|בפרק 5]] את ה-properties `maven.compiler.source`, `maven.compiler.target` ו-`maven.compiler.release`. אלה properties "מיוחדים" — לא ה-POM שלכם משתמש בהם, אלא ה-compiler plugin קורא אותם ישירות כברירת מחדל לפרמטרים שלו. הרבה plugins עובדים ככה, וזה מה שמאפשר לשנות התנהגות של plugin בלי לגעת בבלוק שלו.
 
 ## 7.2 Properties מובנים
 
@@ -78,7 +79,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-1-10">דוגמה 1.10 — שימוש ב-Properties</h4>
 
-נחזור ל-`hello-world`, כמו שהשארנו אותו [[01-maven/06-dependencies#ex-1-7|בדוגמה 1.7]], ונעשה לו סדר עם properties. יש בו ארבעה ערכים שמופיעים ביותר ממקום אחד, או שמסתתרים בתוך הגדרות של plugin:
+נחזור ל-`hello-world`, כמו שהשארנו אותו [[maven/06-dependencies#ex-1-7|בדוגמה 1.7]], ונעשה לו סדר עם properties. יש בו ארבעה ערכים שמופיעים ביותר ממקום אחד, או שמסתתרים בתוך הגדרות של plugin:
 
 ```xml
 <properties>
@@ -92,7 +93,7 @@ ___
 </properties>
 ```
 
-הראשון, `maven.compiler.release`, כבר היה ב-POM עם 17. עכשיו הוא 21, ומוחקים את ה-`<configuration>` של ה-compiler plugin: ה-plugin קורא את ה-property לבד ([[01-maven/05-plugins#5.4 הגדרת Plugins בתוך pom.xml|סעיף 5.4]]), אז נשאר מקום אחד לגרסת Java. השני, `kafka.version`, הוא גרסה של תלות. השלישי, `main.class`, הוא שם המחלקה הראשית, שמופיע גם ב-exec plugin וגם ב-manifest של ה-jar plugin. והרביעי, `libs.dir`, הוא שם התיקייה של התלויות, שגם הוא מופיע בשני plugins שחייבים להסכים ביניהם: ה-dependency plugin מעתיק **לתוכה**, וה-manifest מצביע **עליה**. אם מישהו ישנה רק אחד מהם, `java -jar` יישבר. ככה זה נראה כשמשתמשים בהם:
+הראשון, `maven.compiler.release`, כבר היה ב-POM עם 17. עכשיו הוא 21, ומוחקים את ה-`<configuration>` של ה-compiler plugin: ה-plugin קורא את ה-property לבד ([[maven/05-plugins#5.4 הגדרת Plugins בתוך pom.xml|סעיף 5.4]]), אז נשאר מקום אחד לגרסת Java. השני, `kafka.version`, הוא גרסה של תלות. השלישי, `main.class`, הוא שם המחלקה הראשית, שמופיע גם ב-exec plugin וגם ב-manifest של ה-jar plugin. והרביעי, `libs.dir`, הוא שם התיקייה של התלויות, שגם הוא מופיע בשני plugins שחייבים להסכים ביניהם: ה-dependency plugin מעתיק **לתוכה**, וה-manifest מצביע **עליה**. אם מישהו ישנה רק אחד מהם, `java -jar` יישבר. ככה זה נראה כשמשתמשים בהם:
 
 ```xml
 <dependency>
@@ -118,7 +119,7 @@ ___
 </manifest>
 ```
 
-(הוספתי בדרך גם את ה-`<includeScope>runtime</includeScope>` [[01-maven/06-dependencies#ex-1-7|מדוגמה 1.7]], כדי ש-JUnit לא יגיע ל-`libs`.)
+(הוספתי בדרך גם את ה-`<includeScope>runtime</includeScope>` [[maven/06-dependencies#ex-1-7|מדוגמה 1.7]], כדי ש-JUnit לא יגיע ל-`libs`.)
 
 > [!example]- ה-`pom.xml` המלא של `hello-world` אחרי השינוי
 > ```xml
@@ -274,7 +275,7 @@ mta.patmal.maven:hello-world:jar:1.0-SNAPSHOT
 ```
 
 > [!tip] טיפ: properties לגרסאות, או dependency management?
-> `kafka.version` עובד, אבל בפרויקט עם כמה מודולים זו לא הדרך המומלצת לנהל גרסאות. הדרך הנכונה היא Dependency Management ([[01-maven/10-aggregation#8.6 Dependency Management|סעיף 8.6]]), ושם property של גרסה עדיין שימושי, למשל כשכמה ספריות מאותה משפחה חייבות להיות באותה גרסה.
+> `kafka.version` עובד, אבל בפרויקט עם כמה מודולים זו לא הדרך המומלצת לנהל גרסאות. הדרך הנכונה היא Dependency Management ([[maven/10-aggregation#8.6 Dependency Management|סעיף 8.6]]), ושם property של גרסה עדיין שימושי, למשל כשכמה ספריות מאותה משפחה חייבות להיות באותה גרסה.
 
 > [!לסיכום] לסיכום
 > מגדירים properties ב-`<properties>` (מפתח = שם התגית, ערך = התוכן), ומשתמשים בהם עם `${key}` כמעט בכל מקום ב-POM. זה חוסך שכפול ומבטיח שינוי במקום אחד. יש גם properties מובנים: `${project.basedir}`, `${project.build.directory}`, `${project.build.sourceDirectory}`, `${settings.*}`, `${env.*}` ועוד. חלק מה-properties (כמו `maven.compiler.release`) נקראים ישירות על ידי plugins. אפשר לדרוס property משורת הפקודה עם `-Dkey=value`.

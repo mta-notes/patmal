@@ -1,6 +1,7 @@
 ---
 title: "Scope, אתחול עצל ו-Autowire"
 group: "Spring"
+topic: 2
 description: "singleton מול prototype, ה-scopes של אפליקציות ווב, אתחול עצל ו-autowire ב-XML."
 exercises:
   - n: "2.7"
@@ -209,7 +210,7 @@ flowchart LR
 
 ## 4.5 אתחול עצל (Lazy Initialization)
 
-שמתם לב [[02-spring/02-spring-core#ex-2-3|שבדוגמה 2.3]] ה-`SmsSender` נוצר כשהאפליקציה עלתה, למרות שאף אחד לא השתמש בו? זה לא מקרה. **כברירת מחדל, Spring יוצר את ה-Beans בצורה "להוטה" (eagerly)**: ברגע שה-Application Context נוצר, הוא מיד יוצר את כל ה-Beans (ה-singletons) ואת כל הקשרים ביניהם.
+שמתם לב [[spring/14-spring-core#ex-2-3|שבדוגמה 2.3]] ה-`SmsSender` נוצר כשהאפליקציה עלתה, למרות שאף אחד לא השתמש בו? זה לא מקרה. **כברירת מחדל, Spring יוצר את ה-Beans בצורה "להוטה" (eagerly)**: ברגע שה-Application Context נוצר, הוא מיד יוצר את כל ה-Beans (ה-singletons) ואת כל הקשרים ביניהם.
 
 למה זה טוב? יש לזה שני יתרונות. הראשון הוא **Fail fast**: אם יש בעיה בחיבורים, למשל `ref` ל-Bean שלא קיים, setter עם שם שגוי או מחלקה שלא נמצאת, מגלים אותה **מיד** כשהאפליקציה עולה, ולא אחרי שלושה ימים בייצור, כשמישהו סוף סוף מגיע לקוד שמשתמש ב-Bean הבעייתי. השני הוא **ביצועים**: כל ה-Beans מוכנים לשימוש לאורך כל חיי האפליקציה, ולא מבזבזים זמן על יצירת Bean באמצע טיפול בבקשה של משתמש.
 
@@ -276,7 +277,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-2-8">דוגמה 2.8 — Autowire</h4>
 
-שלוש מחלקות, בשלוש שכבות שנכיר היטב [[02-spring/07-components|בפרק 19]]: Controller שמקבל בקשה, Service שמבצע את ההזמנה, ו-Repository ששומר אותה. ה-Controller מקבל את ה-Service ב-constructor, וה-Service מקבל את ה-Repository ב-setter:
+שלוש מחלקות, בשלוש שכבות שנכיר היטב [[spring/19-components|בפרק 19]]: Controller שמקבל בקשה, Service שמבצע את ההזמנה, ו-Repository ששומר אותה. ה-Controller מקבל את ה-Service ב-constructor, וה-Service מקבל את ה-Repository ב-setter:
 
 ```java
 public class OrderController {

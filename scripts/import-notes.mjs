@@ -2,33 +2,53 @@
 //
 //   node scripts/import-notes.mjs [תיקיית הכספת]
 //
-// ברירת המחדל היא NOTES_DIR, ואם הוא לא מוגדר, המיקום ב-OneDrive. הסקריפט מוחק
-// ובונה מחדש את התיקיות של הנושאים ואת content/images, ולא נוגע ב-content/index.md.
-// מריצים אותו שוב אחרי כל שינוי בסיכומים או בדוגמאות.
+// ברירת המחדל לכספת היא NOTES_DIR, ואם הוא לא מוגדר, המיקום ב-OneDrive. הסקריפט מוחק
+// ובונה מחדש את כל התיקיות שב-content/ (העמודים ו-images), ולא נוגע ב-content/index.md.
+// מריצים אותו שוב אחרי כל שינוי בסיכומים או בדוגמאות. את content/ לא עורכים ביד.
 //
-// כל סיכום בשורש הכספת ("1 - Maven.md") הוא נושא באתר. התיקייה "דוגמאות" שבכספת
-// (ההוראות להרצה ב-IntelliJ) לא עולה לאתר. מה הסקריפט עושה לכל נושא:
-//   - מחליף קטעים בטקסט לפי rewrites (למשל משפט שמפנה לקובץ שלא עולה לאתר), ובודק
-//     שכל קטע נמצא בדיוק פעם אחת, כדי ששינוי בכספת לא יעבור בשקט;
-//   - מדלג על מה שלפני הפרק הממוספר הראשון: עמוד השער, תוכן העניינים ואינדקס הדוגמאות;
-//   - מפצל לעמוד לכל פרק (# 1. …), ובנוסף בכל סעיף שב-splits (פרק ארוך שמתחלק לשניים);
+// מה מתפרסם: כל נושא בכספת הוא תיקייה "א - שם הנושא" (האות היא מקום הנושא בקורס, א = 1),
+// וכל עמוד באתר הוא קובץ בתיקייה שלו, "NN - שם העמוד.md". NN הוא המספר של העמוד בכל הקורס,
+// ברצף מ-01 ולא מחדש בכל נושא: האתר מסדר את העמודים לפי שם העמוד, החלק שאחרי ה-/ ב-url.
+// כל קובץ נפתח במאפיינים ואחריהם הכותרת:
+//
+//   ---
+//   publish: true
+//   url: maven/05-plugins
+//   description: "משפט אחד לכרטיס בעמוד הבית ולחיפוש."   (לא חובה)
+//   ---
+//   # חלק 5: Plugins
+//
+// publish: true הופך את הקובץ לעמוד בכתובת url: שם הנושא באנגלית (בלי מספר), ואחריו NN-שם
+// העמוד. הכותרת "# חלק N: שם" הופכת ל-title, ושם התיקייה (בלי האות) ל-group. הסקריפט
+// בודק שהסדר של ה-url הוא הסדר בקורס, ומזהיר כשהמספר שהאתר יציג לעמוד לא יוצא ה-NN של
+// הקובץ (כשעמוד שלפניו עוד לא פורסם).
+//
+// מה הוא עושה לכל עמוד שמתפרסם:
+//   - מחליף קטעים בטקסט לפי REWRITES (למשל משפט שמפנה לקובץ שלא עולה לאתר), ובודק
+//     שכל קטע נמצא בדיוק פעם אחת בנושא, כדי ששינוי בכספת לא יעבור בשקט;
 //   - מחליף כל דוגמה (#### דוגמה N.M — …) בגרסה שבתיקייה examples/ של הריפו: הסבר,
 //     הקוד והפלט. הכותרת הופכת לעוגן #ex-N-M, והדוגמאות נרשמות ב-exercises שבראש
-//     העמוד (הרשימה בעמודה הצדדית). דוגמה בלי קובץ ב-examples/ עולה עם הפסקה מהכספת,
-//     בלי הקישור לקובץ ההרצה, ומופיעה ברשימת הדברים לבדוק;
-//   - מתקן קישורים פנימיים ([[#כותרת]], וגם [[1 - Maven#כותרת]] לסיכום אחר) כך
-//     שיצביעו לעמוד הנכון;
-//   - הופך הפניות בטקסט לקישורים: "בפרק 3" (לעמוד הראשון של הפרק, עם המספר שלו
-//     באתר), "בסעיף 2.7" (לכותרת; הבנייה מתקנת את המספר) ו"בדוגמה 1.5" (לדוגמה);
+//     העמוד (הרשימה בעמודה הצדדית). הקובץ נמצא ב-examples/<נושא ה-url>/<N.M>.md, למשל
+//     examples/maven/1.5.md. דוגמה בלי קובץ ב-examples/ עולה עם הפסקה מהכספת, בלי הקישור
+//     לקובץ ההרצה, ומופיעה ברשימת "לידיעה";
+//   - מתקן קישורים (Obsidian) בין העמודים: [[#כותרת]] באותו עמוד, [[NN - שם#כותרת]] לעמוד
+//     אחר באותו נושא ו-[[ב - נושא/NN - שם#כותרת]] לנושא אחר, כך שיצביעו לעמוד הנכון באתר.
+//     קישור לעמוד שעוד לא באתר נשאר טקסט, ויהפוך לקישור כשהעמוד יתפרסם;
+//   - הופך הפניות בטקסט לקישורים: "בפרק 3" (לעמוד הראשון של הפרק, עם המספר שלו באתר),
+//     "בסעיף 2.7" (לכותרת; הבנייה מתקנת את המספר) ו"בדוגמה 1.5" (לדוגמה). מספר הפרק הוא
+//     המספר שבכותרות ה-## של העמוד ("## 3.1 …"), לא המספר של הקובץ;
 //   - מעתיק את התמונות שהעמודים מציגים ל-content/images.
 //
-// בסוף הוא מדפיס "דברים לבדוק": קישורים שבורים, תמונות חסרות, דוגמאות בלי גרסה
-// לאתר, rewrites שלא נמצאו, וסיכומים בכספת שעוד לא ב-TOPICS.
+// "ראו גם" כותבים ישר בעמוד שבכספת, כסעיף "## ראו גם" עם קישורים. הקישורים הולכים
+// אחרי העמוד, כמו כל קישור אחר.
+//
+// בסוף הוא מדפיס "דברים לבדוק" (הסקריפט יוצא עם קוד 1): קישורים, הפניות ותמונות שבורים,
+// rewrites שלא נמצאו, מאפיינים שגויים וסדר url לא נכון. "לידיעה" לא מכשיל: דוגמאות בלי
+// גרסה לאתר, וקבצים ב-examples/ בלי דוגמה בסיכום.
 //
 // להוסיף נושא (הסדר לפי הסילבוס: Maven, Spring, JVM Advanced Features (אנוטציות),
-// Lombok ו-mappers, Spring Boot, JPA): מוסיפים ל-TOPICS שורה עם dir ("02-spring"),
-// title ו-file, ומריצים. בלי pages, כל עמוד מקבל כתובת לפי המספר שלו (01, 02...)
-// ואת הכותרת של הפרק בסיכום. הדוגמאות של הנושא נכנסות ל-examples/<dir>/<N.M>.md.
+// Lombok ו-mappers, Spring Boot, JPA): תיקייה חדשה בכספת עם האות הבאה ("ג - שם הנושא"),
+// ובה קובץ לכל עמוד, עם publish: true ו-url. הדוגמאות של הנושא נכנסות ל-examples/<נושא ה-url>/<N.M>.md.
 
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs"
 import { basename, dirname, join, resolve } from "node:path"
@@ -43,101 +63,55 @@ const vault = resolve(
 const content = join(here, "content")
 const examplesDir = join(here, "examples")
 
-// התיקיות בכספת שבהן מחפשים תמונות.
-const IMAGE_DIRS = ["attachments"]
+// rewrites: [מה שכתוב בכספת, מה שעולה לאתר], לפי נושא ה-url (maven, spring…). אפשר לכתוב בהם
+// קישורים בסגנון הכספת ([[#8.5 Aggregation|…]]).
+const REWRITES = {
+  maven: [
+    // הקובץ "1.0 - הכנת סביבת העבודה ב-Mac" נמצא ב"דוגמאות", שלא עולות לאתר.
+    [
+      "אם רואים את גרסת Maven ואת גרסת ה-Java — הכול תקין. את כל התהליך, כולל התקנת JDK והורדת הקוד של הדוגמאות, פירטתי בקובץ [[1.0 - הכנת סביבת העבודה ב-Mac]].",
+      "אם רואים את גרסת Maven ואת גרסת ה-Java — הכול תקין.",
+    ],
+    // "פרק 8" התפצל לשני עמודים: הפניות שמכוונות לחלק מסוים שלו מצביעות לסעיף.
+    ["דומה מאוד ל-Aggregator POM שנלמד בפרק 8.", "דומה מאוד ל-Aggregator POM שנלמד בסעיף 8.5."],
+    ["נחזור אליו בפרק 8, כשנדבר על ה-Super POM", "נחזור אליו בסעיף 8.3, כשנדבר על ה-Super POM"],
+    ["שנחזור אליו בפרק 8 (ירושה ו-Aggregation)", "שנחזור אליו בסעיף 8.2 (ירושה) ובסעיף 8.5 (Aggregation)"],
+    ["ונדבר עליו לעומק בפרק 8.", "ונדבר עליו לעומק בסעיף 8.3."],
+    ["נלמד עליו בפרק 8)", "נלמד עליו בסעיף 8.2)"],
+    ["(נראה את assembly בפרק 8)", "(נראה את assembly בדוגמה 1.14)"],
+    ["(שנגיע אליו בפרק 8)", "(שנגיע אליו בסעיף 8.7)"],
+    ["זוכרים שבפרק 6 אמרנו", "זוכרים שבסעיף 6.9 אמרנו"],
+    ["ובעצם משחזרים את דוגמאות 1.1 עד 1.4.", "ובעצם משחזרים את מה שעשינו בדוגמה 1.1 עד דוגמה 1.4."],
+    // מספר סעיף בתוך הערה בקוד לא מתעדכן בבנייה.
+    ["<!-- more on scope in 6.9 -->", "<!-- more on scope later -->"],
+    // הדוגמאות באתר כתובות עם record ועם JUnit 5 (examples/01-maven/1.11.md).
+    [
+      "System.out.println(kipi); // PhoneBookEntry{firstName='kipi', lastName='kipod', phone='777888999'}",
+      "System.out.println(kipi); // PhoneBookEntry[firstName=kipi, lastName=kipod, phone=777888999]",
+    ],
+    ["מגיעים גם עם בדיקות JUnit 4.", "מגיעים גם עם בדיקות JUnit 5."],
+    // הדוגמאות באתר מבוססות על הקוד מההרצאה, אבל לא זהות לו.
+    [
+      "הקוד של כל הדוגמאות נמצא בשני ריפוזיטוריז: [patmal-maven-course-part-I](https://github.com/the-shultz/patmal-maven-course-part-I) (דוגמאות 1.1–1.10) ו-[patmal-maven-course-part-II](https://github.com/the-shultz/patmal-maven-course-part-II) (דוגמאות 1.11–1.16).",
+      "הקוד שהמרצה הראה בהרצאה נמצא בשני ריפוזיטוריז: [patmal-maven-course-part-I](https://github.com/the-shultz/patmal-maven-course-part-I) (פרויקט ה-Hello World) ו-[patmal-maven-course-part-II](https://github.com/the-shultz/patmal-maven-course-part-II) (ספר הטלפונים). הדוגמאות כאן מבוססות עליו, עם כמה שינויים.",
+    ],
+  ],
+}
 
-// הנושאים שבאתר, לפי הסדר. file: הסיכום בשורש הכספת. pages: כתובת, כותרת ותיאור לכל
-// עמוד, לפי הסדר שבו הוא מופיע אחרי הפיצול. title שלא כתוב נלקח מכותרת הפרק בסיכום.
-// splits: סעיפים (לפי המספר, "6.7") שפותחים עמוד חדש. rewrites: [מה שכתוב בכספת, מה
-// שעולה לאתר]. אפשר לכתוב בהם קישורים בסגנון הכספת ([[#8.5 Aggregation|…]]).
-const TOPICS = [
-  {
-    dir: "01-maven",
-    title: "Maven",
-    file: "1 - Maven.md",
-    splits: [
-      { at: "6.7", title: "התנגשויות, Exclusion ו־Scopes" },
-      { at: "8.5", title: "Aggregation ו־Dependency Management" },
-    ],
-    pages: [
-      { slug: "01-build-tools", description: "מה עובר על קוד בדרך לתוצר, Make מול Ant מול Maven, הארסנל של כלי הבנייה ותולדות Maven." },
-      { slug: "02-basics", description: "התקנה, Convention over Configuration, מבנה התיקיות, POM, GAV, סוגי אריזה ו־Archetype." },
-      { slug: "03-repositories", title: "מאגרים ו־settings.xml", description: "המאגר המקומי, הארגוני והמרכזי, איפה מגדירים מאגר, והקובץ settings.xml." },
-      { slug: "04-lifecycle", title: "מחזור החיים", description: "שלבים, שלושת מחזורי החיים, ה־Default Lifecycle ואיך מריצים אותו." },
-      { slug: "05-plugins", description: "Plugin ו־Goal, הרצה ישירה ודרך מחזור החיים, הגדרה ב־pom.xml ותרגול ראשון." },
-      { slug: "06-dependencies", title: "תלויות", description: "הצהרה על תלות, Classifier, SNAPSHOT מול RELEASE, פתרון תלויות, תלויות טרנזיטיביות וה־Dependency Plugin." },
-      { slug: "07-conflicts-and-scopes", description: "המסלול הקצר מנצח, חיתוך ענף עם Exclusion, ה־Scopes ותלויות Optional." },
-      { slug: "08-properties", description: "הגדרה ושימוש, properties מובנים ודריסה משורת הפקודה." },
-      { slug: "09-multi-module", description: "למה מפצלים למודולים, ירושה בין POM־ים, ה־Effective POM וה־Super POM, ואפליקציית ספר הטלפונים." },
-      { slug: "10-aggregation", description: "Aggregator POM וה־Reactor, Uber JAR, ריכוז גרסאות בהורה, ו־BOM עם scope מסוג import." },
-      { slug: "11-release-and-cli", title: "Release ושורת הפקודה", description: "maven-release-plugin, ואפשרויות שימושיות של mvn בשורת הפקודה." },
-      { slug: "12-summary", description: "התמונה הגדולה, פקודות שכדאי להכיר, מילון מונחים וקישורים להרחבה." },
-    ],
-    rewrites: [
-      // הקובץ "1.0 - הכנת סביבת העבודה ב-Mac" נמצא ב"דוגמאות", שלא עולות לאתר.
-      [
-        "אם רואים את גרסת Maven ואת גרסת ה-Java — הכול תקין. את כל התהליך, כולל התקנת JDK והורדת הקוד של הדוגמאות, פירטתי בקובץ [[1.0 - הכנת סביבת העבודה ב-Mac]].",
-        "אם רואים את גרסת Maven ואת גרסת ה-Java — הכול תקין.",
-      ],
-      // "פרק 8" התפצל לשני עמודים: הפניות שמכוונות לחלק מסוים שלו מצביעות לסעיף.
-      ["דומה מאוד ל-Aggregator POM שנלמד בפרק 8.", "דומה מאוד ל-Aggregator POM שנלמד בסעיף 8.5."],
-      ["נחזור אליו בפרק 8, כשנדבר על ה-Super POM", "נחזור אליו בסעיף 8.3, כשנדבר על ה-Super POM"],
-      ["שנחזור אליו בפרק 8 (ירושה ו-Aggregation)", "שנחזור אליו בסעיף 8.2 (ירושה) ובסעיף 8.5 (Aggregation)"],
-      ["ונדבר עליו לעומק בפרק 8.", "ונדבר עליו לעומק בסעיף 8.3."],
-      ["נלמד עליו בפרק 8)", "נלמד עליו בסעיף 8.2)"],
-      ["(נראה את assembly בפרק 8)", "(נראה את assembly בדוגמה 1.14)"],
-      ["(שנגיע אליו בפרק 8)", "(שנגיע אליו בסעיף 8.7)"],
-      ["זוכרים שבפרק 6 אמרנו", "זוכרים שבסעיף 6.9 אמרנו"],
-      ["ובעצם משחזרים את דוגמאות 1.1 עד 1.4.", "ובעצם משחזרים את מה שעשינו בדוגמה 1.1 עד דוגמה 1.4."],
-      // מספר סעיף בתוך הערה בקוד לא מתעדכן בבנייה.
-      ["<!-- more on scope in 6.9 -->", "<!-- more on scope later -->"],
-      // הדוגמאות באתר כתובות עם record ועם JUnit 5 (examples/01-maven/1.11.md).
-      [
-        "System.out.println(kipi); // PhoneBookEntry{firstName='kipi', lastName='kipod', phone='777888999'}",
-        "System.out.println(kipi); // PhoneBookEntry[firstName=kipi, lastName=kipod, phone=777888999]",
-      ],
-      ["מגיעים גם עם בדיקות JUnit 4.", "מגיעים גם עם בדיקות JUnit 5."],
-      // הדוגמאות באתר מבוססות על הקוד מההרצאה, אבל לא זהות לו.
-      [
-        "הקוד של כל הדוגמאות נמצא בשני ריפוזיטוריז: [patmal-maven-course-part-I](https://github.com/the-shultz/patmal-maven-course-part-I) (דוגמאות 1.1–1.10) ו-[patmal-maven-course-part-II](https://github.com/the-shultz/patmal-maven-course-part-II) (דוגמאות 1.11–1.16).",
-        "הקוד שהמרצה הראה בהרצאה נמצא בשני ריפוזיטוריז: [patmal-maven-course-part-I](https://github.com/the-shultz/patmal-maven-course-part-I) (פרויקט ה-Hello World) ו-[patmal-maven-course-part-II](https://github.com/the-shultz/patmal-maven-course-part-II) (ספר הטלפונים). הדוגמאות כאן מבוססות עליו, עם כמה שינויים.",
-      ],
-    ],
-  },
-  {
-    dir: "02-spring",
-    title: "Spring",
-    file: "2 - Spring.md",
-    pages: [
-      { slug: "01-why-spring", description: "Spring כמטרייה של פרויקטים, שליטה מלאה מול היפוך שליטה (IoC), הזרקת תלויות וחיפוש תלויות." },
-      { slug: "02-spring-core", description: "הקונטיינר וה-Beans, קצת היסטוריה, שלוש דרכים להגדיר את Spring, reflection, והוספת Spring לפרויקט." },
-      { slug: "03-xml-beans", title: "הגדרת Beans ב-XML", description: "קובץ ההגדרות, getBean, Setter ו-Constructor Injection, ref, Bean אנונימי ואוספים." },
-      { slug: "04-scope-and-autowire", description: "singleton מול prototype, ה-scopes של אפליקציות ווב, אתחול עצל ו-autowire ב-XML." },
-      { slug: "05-lifecycle", title: "מחזור החיים של Bean", description: "ממשקי Aware, מתודות אתחול והשמדה, shutdown hook, Bean Post Processor ו-Bean Factory Post Processor." },
-      { slug: "06-java-config", title: "הגדרות ב-Java עם @Configuration", description: "אנוטציות, @Configuration ו-@Bean, AnnotationConfigApplicationContext, @Import, @Scope, ו-XML מול Java." },
-      { slug: "07-components", title: "Beans עצמאיים עם @Component", description: "@Component ו-@ComponentScan, @Autowired על שדות, setters, constructors ואוספים, stereotypes ו-@Resource." },
-      { slug: "08-properties", description: "משתני סביבה ו-system properties, Environment ו-PropertySource, @PropertySource, @Value ו-PropertySourcesPlaceholderConfigurer." },
-      { slug: "09-events", title: "אירועים", description: "Observer בין Beans: ApplicationEvent, publishEvent, @EventListener, שרשור אירועים ואירועים מובנים." },
-      { slug: "10-summary", description: "התמונה הגדולה, מה כותבים בכל אחת משלוש הדרכים, מילון מונחים וקישורים להרחבה." },
-    ],
-  },
-]
-
-// "ראו גם" בסוף עמוד, לא חובה. כל קישור: [עמוד, כותרת בעמוד (או null), טקסט, למה כדאי לקרוא].
-// הסקריפט בודק שכל עמוד וכל כותרת קיימים.
-const RELATED = {}
-
-const problems = []
+const problems = [] // מונעים פרסום: הסקריפט יוצא עם קוד 1
+const notes = [] // לידיעה
+const warnings = [] // לידיעה: סדר ומספור
+const pending = new Set() // עמודים שיש אליהם קישורים, אבל הם עוד לא באתר
 const images = new Map() // שם → נתיב בכספת
+let vaultFiles // כל הקבצים בכספת, נטענים כשצריך תמונה
 
-// ---------------------------------------------------------------- קריאה ופיצול
+// ---------------------------------------------------------------- הקורס בכספת
 
 const isFence = (line) => line.match(/^\s*(`{3,}|~{3,})/)
 const isExampleHeading = (line) => line.match(/^#### דוגמה (\d+\.\d+) — (.+?)\s*$/)
-
 // הפניות בטקסט רגיל הופכות לקישורים (linkReferences). האות שלפני המילה (ב, ו, ש…)
 // נכנסת לקישור.
-//   "בפרק 8"      → העמוד הראשון של פרק 8 בכספת, עם המספר שלו באתר ("בפרק 9").
+//   "בפרק 8"      → העמוד הראשון של פרק 8, עם המספר שלו באתר ("בפרק 9").
 //   "בסעיף 2.7"   → הכותרת של הסעיף. המספר נשאר כמו בכספת, והבנייה מתקנת אותו.
 //   "בדוגמה 1.5"  → הדוגמה, בכל עמוד שהיא נמצאת.
 const REFERENCE = new RegExp(
@@ -145,82 +119,158 @@ const REFERENCE = new RegExp(
   "gu",
 )
 
-function applyRewrites(text, topic) {
-  for (const [from, to] of topic.rewrites ?? []) {
-    const count = text.split(from).length - 1
+const URL_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*\/[a-z0-9]+(-[a-z0-9]+)*$/
+// הנושאים בכספת הם תיקיות "א - שם", "ב - שם" וכן הלאה: האות היא מקום הנושא בקורס (א = 1).
+const LETTERS = "אבגדהוזחטיכלמנסעפצקרשת"
+
+// כל הנושאים וכל העמודים שבכספת, לפי הסדר בקורס, גם אלה שלא מתפרסמים: קישור לעמוד שלא
+// מתפרסם צריך לדעת שהעמוד קיים.
+const book = readdirSync(vault, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name.match(/^([א-ת]) - (.+)$/))
+  .filter(Boolean)
+  .map((m) => ({ folder: m[0], letter: m[1], n: LETTERS.indexOf(m[1]) + 1, title: m[2].trim() }))
+  .sort((a, b) => a.n - b.n)
+  .map((topic) => ({
+    ...topic,
+    parts: readdirSync(join(vault, topic.folder))
+      .map((name) => name.match(/^(\d+) - (.+)\.md$/))
+      .filter(Boolean)
+      .sort((a, b) => Number(a[1]) - Number(b[1]))
+      .map((m) => readPart(topic, m)),
+  }))
+
+for (let i = 1; i < book.length; i++) {
+  if (book[i].n === book[i - 1].n) problems.push(`שתי תיקיות נושא עם אותה אות: "${book[i - 1].folder}" ו-"${book[i].folder}"`)
+}
+
+function readPart(topic, m) {
+  const file = m[0]
+  const where = `${topic.folder}/${file}`
+  let lines = readFileSync(join(vault, topic.folder, file), "utf8").replace(/\r\n/g, "\n").split("\n")
+
+  // המאפיינים: "key: value" בכל שורה, בין שתי שורות "---".
+  const props = {}
+  if (lines[0].trim() === "---") {
+    const end = lines.findIndex((line, i) => i > 0 && line.trim() === "---")
+    if (end === -1) {
+      problems.push(`${where}: בלוק המאפיינים (---) לא נסגר`)
+    } else {
+      for (const line of lines.slice(1, end)) {
+        const p = line.match(/^([\w-]+):\s*(.*?)\s*$/)
+        if (p) props[p[1]] = unquote(p[2])
+      }
+      lines = lines.slice(end + 1)
+    }
+  }
+  if (props.publish !== undefined && props.publish !== "true" && props.publish !== "false") {
+    problems.push(`${where}: publish צריך להיות true או false, ולא "${props.publish}"`)
+  }
+  const publish = props.publish === "true"
+  if (publish && !URL_PATTERN.test(props.url ?? "")) {
+    problems.push(`${where}: publish: true, אבל url ${props.url ? `"${props.url}" לא תקין` : "חסר"} (צריך <נושא>/<עמוד>, באנגלית ובאותיות קטנות)`)
+  }
+
+  const first = lines.findIndex((line) => line.trim() !== "")
+  const heading = lines[first]?.match(/^# חלק (\d+):\s*(.+?)\s*$/)
+  let title = m[2]
+  if (heading) {
+    title = heading[2]
+    lines = lines.slice(first + 1)
+    if (Number(heading[1]) !== Number(m[1])) problems.push(`${where}: הכותרת היא "חלק ${heading[1]}", אבל מספר הקובץ הוא ${m[1]}`)
+  } else {
+    problems.push(`${where}: השורה הראשונה אחרי המאפיינים היא לא "# חלק ${Number(m[1])}: ..."`)
+  }
+  return {
+    part: Number(m[1]),
+    folder: topic.folder,
+    file: file.replace(/\.md$/, ""),
+    heading: heading?.[0].slice(2),
+    title,
+    description: props.description || undefined,
+    published: publish && URL_PATTERN.test(props.url ?? ""),
+    slug: props.url,
+    lines,
+  }
+}
+
+// ערך מאפיין: "…" (כמו ש-JSON כותב), '…' או טקסט חשוף.
+function unquote(value) {
+  if (value.startsWith('"')) {
+    try {
+      return JSON.parse(value)
+    } catch {
+      return value.replace(/^"(.*)"$/, "$1")
+    }
+  }
+  return value.replace(/^'(.*)'$/, (all, inner) => inner.replace(/''/g, "'"))
+}
+
+// נושא ה-url (maven, spring…): הראשון בכל ה-url-ים של התיקייה. הוא קובע את תיקיית הדוגמאות
+// ואת ה-REWRITES.
+for (const topic of book) {
+  const slugs = new Set(topic.parts.filter((p) => p.slug && URL_PATTERN.test(p.slug)).map((p) => p.slug.split("/")[0]))
+  if (slugs.size > 1) problems.push(`${topic.folder}: נושאים שונים ב-url של העמודים (${[...slugs].join(", ")}), צריך אחד`)
+  topic.slug = [...slugs][0]
+}
+
+// rewrites: כל אחד חייב להימצא בדיוק פעם אחת בנושא (בכל עמודיו, גם אלה שלא מתפרסמים).
+for (const topic of book) {
+  for (const [from, to] of REWRITES[topic.slug] ?? []) {
+    const hits = topic.parts.filter((part) => part.lines.join("\n").includes(from))
+    const count = topic.parts.reduce((sum, part) => sum + part.lines.join("\n").split(from).length - 1, 0)
     if (count !== 1) {
-      problems.push(`${topic.file}: rewrite נמצא ${count} פעמים במקום פעם אחת, "${from.slice(0, 50)}…"`)
+      problems.push(`${topic.folder}: rewrite נמצא ${count} פעמים במקום פעם אחת, "${from.slice(0, 50)}…"`)
       continue
     }
-    text = text.replace(from, () => to)
+    hits[0].lines = hits[0].lines.join("\n").replace(from, () => to).split("\n")
   }
-  return text
+}
+for (const slug of Object.keys(REWRITES)) {
+  if (!book.some((topic) => topic.slug === slug)) notes.push(`REWRITES: אין נושא ${slug} בכספת`)
 }
 
-function splitChapters(text, topic) {
-  const splits = new Map((topic.splits ?? []).map((s) => [s.at, s.title]))
-  const chapters = []
-  let fence = null
-  let current = null
-  for (const line of text.split("\n")) {
-    const marker = isFence(line)
-    if (marker) {
-      if (!fence) fence = marker[1]
-      else if (line.trim().startsWith(fence)) fence = null
-    }
-    // רק פרק ממוספר פותח עמוד. "# תוכן עניינים" ו"# אינדקס…" שלפני הפרק הראשון נשמטים.
-    const chapter = !fence && line.match(/^# (\d+)\.?\s+(.+?)\s*$/)
-    const section = !fence && line.match(/^## (\d+\.\d+)\s+(.+?)\s*$/)
-    if (chapter) {
-      current = { number: chapter[1], heading: chapter[2], lines: [] }
-      chapters.push(current)
-    } else if (section && splits.has(section[1])) {
-      current = { number: section[1].split(".")[0], heading: splits.get(section[1]), lines: [line] }
-      chapters.push(current)
-    } else if (/^# /.test(line) && !fence && current) {
-      problems.push(`${topic.file}: כותרת # בלי מספר באמצע הסיכום, "${line}"`)
-      current.lines.push(line)
-    } else if (current) {
-      current.lines.push(line)
-    }
-  }
-  return chapters
+// מה שמתפרסם: העמודים עם publish: true, בנושאים שיש בהם לפחות עמוד אחד כזה. אלה אותם
+// אובייקטים כמו ב-book, כך שהקישורים והמספור יכולים להשוות ביניהם.
+for (const topic of book) topic.chapters = topic.parts.filter((part) => part.published)
+const topics = book.filter((topic) => topic.chapters.length)
+
+// הכספת לא מניבה שום נושא: לא מוחקים את האתר, אלא עוצרים. (למשל כספת שנטענה ריקה, או שנתיב
+// שגוי הוביל לתיקייה אחרת.)
+if (topics.length === 0) {
+  console.log(`לא נמצא אף עמוד עם publish: true ב-${vault}. לא נגעתי ב-content/.`)
+  for (const p of problems) console.log(`  - ${p}`)
+  process.exit(1)
 }
 
-const topics = TOPICS.map((topic) => {
-  const path = join(vault, topic.file)
-  const text = applyRewrites(readFileSync(path, "utf8").replace(/\r\n/g, "\n"), topic)
-  const chapters = splitChapters(text, topic)
-  if (topic.pages && chapters.length !== topic.pages.length) {
-    throw new Error(`${topic.file}: ${chapters.length} עמודים, אבל ${topic.pages.length} ב-pages. עדכנו את TOPICS.`)
-  }
-  chapters.forEach((chapter, i) => {
-    const page = topic.pages?.[i] ?? { slug: String(i + 1).padStart(2, "0") }
-    Object.assign(chapter, { ...page, title: page.title ?? chapter.heading })
-  })
-  return { ...topic, chapters }
-})
-
-for (const topic of topics) for (const chapter of topic.chapters) chapter.slug = `${topic.dir}/${chapter.slug}`
-
-// המספר של כל עמוד באתר: הבסיס ממספר ברצף על כל הקורס, לפי סדר הכתובות
-// (theme/components/chapters.ts). כל העמודים כאן נוצרים בסקריפט, אז אפשר לחשב אותו.
+// האתר מסדר את העמודים לפי שם העמוד, החלק שאחרי ה-/ ב-url (כמו localeCompare עם numeric,
+// ב-theme/components/chapters.ts), וממספר אותם 01, 02, 03... לפי הסדר.
+const compareNames = (a, b) => a.split("/").pop().localeCompare(b.split("/").pop(), "en", { numeric: true, sensitivity: "base" })
 const allChapters = topics.flatMap((t) => t.chapters)
-const siteNumber = new Map(
-  allChapters
-    .map((c) => c.slug)
-    .sort((a, b) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" }))
-    .map((slug, i) => [slug, i + 1]),
-)
+{
+  for (let i = 1; i < allChapters.length; i++) {
+    const [before, after] = [allChapters[i - 1], allChapters[i]]
+    if (compareNames(before.slug, after.slug) === 0) problems.push(`שני עמודים עם אותו url, ${after.slug}: חלק ${before.part} וחלק ${after.part}`)
+    else if (compareNames(before.slug, after.slug) > 0) {
+      problems.push(`האתר יציג את חלק ${after.part} (${after.slug}) לפני חלק ${before.part} (${before.slug}): המספר ב-url צריך לבוא אחרי זה של החלק שלפניו`)
+    }
+  }
+  allChapters.forEach((page, i) => {
+    if (i + 1 !== page.part) warnings.push(`חלק ${page.part} (${page.slug}) יוצג באתר כעמוד ${String(i + 1).padStart(2, "0")}, כי לא כל החלקים שלפניו פורסמו`)
+  })
+  const numbers = book.flatMap((t) => t.parts.map((p) => p.part)).sort((a, b) => a - b)
+  numbers.forEach((n, i) => {
+    if (i > 0 && n === numbers[i - 1]) problems.push(`שני קבצים עם המספר ${String(n).padStart(2, "0")} בכספת`)
+  })
+}
 
-// שם הקובץ בלי .md → הנושא, בשביל קישורים בין סיכומים.
-const topicByName = new Map(topics.map((t) => [t.file.replace(/\.md$/, ""), t]))
+// המספר של כל עמוד באתר: הבסיס ממספר ברצף על כל הקורס, לפי שם העמוד (theme/components/chapters.ts).
+const siteNumber = new Map([...allChapters].sort((a, b) => compareNames(a.slug, b.slug)).map((c, i) => [c.slug, i + 1]))
 
-// סיכומים בשורש הכספת ("2 - Spring.md") שיש בהם תוכן, ועוד לא נכנסו לאתר.
-const imported = new Set(TOPICS.map((t) => t.file))
+// קבצים בשורש הכספת בפורמט הישן ("2 - Spring.md"): סיכום שלם בקובץ אחד לא מיובא יותר.
 for (const name of readdirSync(vault)) {
-  if (/^\d+ - .+\.md$/.test(name) && !imported.has(name) && statSync(join(vault, name)).size > 0) {
-    problems.push(`"${name}" יש בו תוכן, אבל הוא עוד לא ב-TOPICS`)
+  if (/^\d+ - .+\.md$/.test(name) && statSync(join(vault, name)).size > 0) {
+    notes.push(`"${name}" בשורש הכספת לא מיובא: סיכום נכנס לאתר כתיקיית נושא ("ג - שם") עם קובץ לכל עמוד`)
   }
 }
 
@@ -229,20 +279,14 @@ for (const name of readdirSync(vault)) {
 // Obsidian משמיט מקישור לכותרת סימנים כמו ":" ו-"?", אז משווים בלעדיהם.
 const normal = (s) => s.replace(/[:?!,"'׳״]/g, "").replace(/\s+/g, " ").trim()
 
-const headingsBySlug = new Map() // slug → Set של כותרות בעמוד
-const examplePages = new Map() // "1.5" → slug של העמוד שבו הדוגמה
-for (const topic of topics) {
-  topic.headings = new Map() // טקסט כותרת → { slug, text } או { slug, chapter: true }
-  topic.sections = new Map() // "2.7" → { slug, text }
-  topic.chapterPages = new Map() // "8" → slug של העמוד הראשון של הפרק
-  for (const chapter of topic.chapters) {
-    const own = new Set()
-    if (!topic.chapterPages.has(chapter.number)) topic.chapterPages.set(chapter.number, chapter.slug)
-    // הכותרת # המקורית של הפרק (כמו "# 2. התקנה ומושגי יסוד") מצביעה לעמוד כולו.
-    topic.headings.set(normal(`${chapter.number}. ${chapter.heading}`), { slug: chapter.slug, chapter: true })
-    topic.headings.set(normal(`${chapter.number} ${chapter.heading}`), { slug: chapter.slug, chapter: true })
+const examplePages = new Map() // "1.5" → העמוד שבו הדוגמה
+for (const topic of book) {
+  topic.sections = new Map() // "2.7" → { part, text }
+  topic.chapterPages = new Map() // "8" → העמוד הראשון של הפרק
+  for (const part of topic.parts) {
+    part.headings = new Map() // טקסט כותרת → הכותרת כמו שהיא
     let fence = null
-    for (const line of chapter.lines) {
+    for (const line of part.lines) {
       const marker = isFence(line)
       if (marker) {
         if (!fence) fence = marker[1]
@@ -251,31 +295,35 @@ for (const topic of topics) {
       if (fence) continue
       const example = isExampleHeading(line)
       if (example) {
-        examplePages.set(example[1], chapter.slug)
+        examplePages.set(example[1], part)
         continue
       }
       const h = line.match(/^#{2,6}\s+(.+?)\s*$/)
       if (!h) continue
-      own.add(h[1])
-      topic.headings.set(normal(h[1]), { slug: chapter.slug, text: h[1] })
-      const number = h[1].match(/^(\d+\.\d+)\s/)
-      if (number) topic.sections.set(number[1], { slug: chapter.slug, text: h[1] })
+      part.headings.set(normal(h[1]), h[1])
+      const number = h[1].match(/^(\d+)\.(\d+)\s/)
+      if (number) {
+        topic.sections.set(`${number[1]}.${number[2]}`, { part, text: h[1] })
+        // מספר הפרק של העמוד הוא המספר של הסעיף הממוספר הראשון שבו.
+        part.chapterNumber ??= number[1]
+      }
     }
-    headingsBySlug.set(chapter.slug, own)
+    if (part.chapterNumber && !topic.chapterPages.has(part.chapterNumber)) topic.chapterPages.set(part.chapterNumber, part)
   }
 }
 
 // ---------------------------------------------------------------- כתיבת העמודים
 
-for (const topic of topics) rmSync(join(content, topic.dir), { recursive: true, force: true })
-rmSync(join(content, "images"), { recursive: true, force: true })
+// כל תיקייה ב-content/ נוצרת כאן (עמודים ו-images), כך שעמוד שהפסיק להתפרסם נמחק מהאתר.
+for (const entry of readdirSync(content, { withFileTypes: true })) {
+  if (entry.isDirectory()) rmSync(join(content, entry.name), { recursive: true, force: true })
+}
 
 const yamlString = (s) => JSON.stringify(s)
-const allSlugs = new Set(allChapters.map((c) => c.slug))
 
 for (const topic of topics) {
-  mkdirSync(join(content, topic.dir), { recursive: true })
   for (const chapter of topic.chapters) {
+    mkdirSync(dirname(join(content, `${chapter.slug}.md`)), { recursive: true })
     const exercises = []
     let body = chapter.lines.join("\n")
     body = obsidianOnly(body)
@@ -284,9 +332,8 @@ for (const topic of topics) {
     body = outsideCode(body, (text, line) => linkReferences(text, topic, chapter, isTableRow(line)), { skipHeadings: true })
     body = collectImages(body, chapter)
     body = body.replace(/\n{3,}/g, "\n\n").trim()
-    body += related(chapter.slug)
 
-    const front = ["---", `title: ${yamlString(chapter.title)}`, `group: ${yamlString(topic.title)}`]
+    const front = ["---", `title: ${yamlString(chapter.title)}`, `group: ${yamlString(topic.title)}`, `topic: ${topic.n}`]
     if (chapter.description) front.push(`description: ${yamlString(chapter.description)}`)
     if (exercises.length) {
       front.push("exercises:")
@@ -311,10 +358,10 @@ function exampleId(n) {
   return `ex-${n.replace(/\./g, "-")}`
 }
 
-// קובץ דוגמה: examples/<dir>/<N.M>.md. אופציונלי בראשו: ---\ntitle: …\n--- (כותרת אחרת
+// קובץ דוגמה: examples/<נושא ה-url>/<N.M>.md. אופציונלי בראשו: ---\ntitle: …\n--- (כותרת אחרת
 // מזו שבכספת). כל השאר נכנס לעמוד במקום הפסקה שבכספת.
 function readExample(topic, n) {
-  const path = join(examplesDir, topic.dir, `${n}.md`)
+  const path = join(examplesDir, topic.slug, `${n}.md`)
   if (!existsSync(path)) return null
   let text = readFileSync(path, "utf8").replace(/\r\n/g, "\n")
   let title
@@ -361,7 +408,7 @@ function replaceExamples(body, topic, chapter, exercises) {
     if (replacement) {
       inner = replacement.body
     } else {
-      problems.push(`${chapter.slug}: אין גרסה לאתר לדוגמה ${n} (examples/${topic.dir}/${n}.md), עלתה הפסקה מהכספת`)
+      notes.push(`${chapter.slug}: אין גרסה לאתר לדוגמה ${n} (examples/${topic.slug}/${n}.md), עלתה הפסקה מהכספת`)
       inner = lines
         .slice(i + 1, end)
         .filter((_, k) => i + 1 + k !== stepsLine)
@@ -399,35 +446,65 @@ function outsideCode(body, fn, { skipHeadings = false } = {}) {
   return out.join("\n")
 }
 
-// [[#כותרת|טקסט]] מצביע לסיכום כולו. אחרי הפיצול, כל קישור מקבל את הכתובת של העמוד
-// שבו הכותרת נמצאת. גם קישור לסיכום אחר שכבר באתר עובד: [[1 - Maven#2.5 GAV — הזהות של מודול|טקסט]].
+// קישורים בסגנון Obsidian בין עמודים: [[#כותרת|טקסט]] באותו עמוד, [[05 - Plugins#כותרת|טקסט]]
+// לעמוד אחר באותו נושא, [[ב - Spring/13 - למה צריך את Spring#כותרת|טקסט]] לנושא אחר.
+// כל קישור מקבל את הכתובת של העמוד באתר ואת הכותרת כמו שהיא כתובה בו.
 function fixLinks(text, topic, chapter) {
-  return text.replace(/(!?)\[\[([^\]|#]*)(#[^\]|]+)?(\|[^\]]*)?\]\]/g, (all, embed, target, anchor, alias = "") => {
+  return text.replace(/(!?)\[\[([^\]|#]*)(#[^\]|]+)?((?:\\?\|)[^\]]*)?\]\]/g, (all, embed, target, anchor, alias) => {
     if (embed) return all
-    if (allSlugs.has(target.trim())) return all
-    const other = target.trim() ? topicByName.get(target.trim()) : topic
-    if (!other) {
-      problems.push(`${chapter.slug}: קישור לקובץ שלא באתר, ${all}`)
-      return alias ? alias.slice(1) : target
+    // בתוך טבלה כותבים [[...\|...]]: ה-\ נשאר צמוד לטקסט שלפני ה-|.
+    const bar = alias?.startsWith("\\|") ? "\\|" : "|"
+    const shown = alias ? alias.slice(bar.length) : undefined
+    target = target.trim().replace(/\\$/, "")
+    anchor = anchor?.slice(1).replace(/\\$/, "").trim()
+    // כתובת של עמוד באתר ([[maven/05-plugins#…]]), כמו שכותבים בקבצי הדוגמאות: נשארת.
+    if (target && allChapters.some((c) => c.slug === target)) return all
+    // עוגן של דוגמה (#ex-1-5): ה-id שהייבוא נותן לכותרת הדוגמה.
+    if (!target && anchor && /^ex-\d/.test(anchor)) return all
+
+    let page = chapter
+    if (target) {
+      page = findPart(topic, target)
+      if (!page) {
+        problems.push(`${chapter.slug}: קישור לעמוד שלא קיים בכספת, ${all}`)
+        return shown ?? anchor ?? target
+      }
+      if (!page.published) {
+        pending.add(`${page.folder}/${page.file}`)
+        return shown ?? anchor ?? target
+      }
     }
-    if (!anchor) return `[[${other.chapters[0].slug}${alias || `|${target}`}]]`
-    const heading = anchor.slice(1)
-    if (/^ex-\d/.test(heading)) return all
-    const found = other.headings.get(normal(heading))
-    if (!found) {
+    if (!anchor || (page.heading && normal(anchor) === normal(page.heading))) {
+      if (page === chapter && !target) problems.push(`${chapter.slug}: קישור ריק, ${all}`)
+      return `[[${page.slug}${bar}${shown ?? page.title}]]`
+    }
+    if (/^ex-\d/.test(anchor)) return `[[${page === chapter ? "" : page.slug}#${anchor}${bar}${shown ?? anchor}]]`
+    const heading = page.headings.get(normal(anchor))
+    if (!heading) {
+      // קישור שבור גם ב-Obsidian: נשאר רק הטקסט.
       problems.push(`${chapter.slug}: לא נמצאה הכותרת, ${all}`)
-      return alias ? alias.slice(1) : heading
+      return shown ?? anchor
     }
-    if (found.chapter) return `[[${found.slug}${alias || `|${heading}`}]]`
-    const page = found.slug === chapter.slug ? "" : found.slug
-    return `[[${page}#${found.text}${alias || `|${heading}`}]]`
+    const where = page === chapter ? "" : page.slug
+    return `[[${where}#${heading}${bar}${shown ?? anchor}]]`
   })
+}
+
+// "05 - Plugins" או "א - Maven/05 - Plugins": בלי תיקייה, קודם באותו נושא ואחר כך בכל הכספת
+// (כמו ש-Obsidian מחפש קובץ לפי שמו).
+function findPart(topic, target) {
+  const [folder, file] = target.includes("/") ? target.split("/").map((s) => s.trim()) : [undefined, target]
+  const inFolder = (t) => t.parts.find((p) => p.file === file)
+  if (folder) return book.find((t) => t.folder === folder)?.parts.find((p) => p.file === file)
+  const matches = [inFolder(topic), ...book.filter((t) => t !== topic).map(inFolder)].filter(Boolean)
+  return matches[0]
 }
 
 // שורה בטבלה: ה-| שבין הכתובת לטקסט של קישור נכתב \| , אחרת הוא מפצל את התא.
 function isTableRow(line) {
   return /^\s*(>\s*)*\|/.test(line)
 }
+
 
 function linkReferences(text, topic, chapter, inTable) {
   // קישורים שכבר קיימים ([[…]] או [טקסט](כתובת)) לא נוגעים בהם.
@@ -440,14 +517,21 @@ function linkReferences(text, topic, chapter, inTable) {
 }
 
 function linkOne(all, word, number, topic, chapter, bar) {
-  const here = (slug) => (slug === chapter.slug ? "" : slug)
+  const here = (page) => (page === chapter ? "" : page.slug)
+  // עמוד שעוד לא באתר: ההפניה נשארת טקסט, ותהפוך לקישור כשהעמוד יתפרסם.
+  const live = (page) => {
+    if (page.published) return true
+    pending.add(`${page.folder}/${page.file}`)
+    return false
+  }
   if (word.startsWith("דוגמ")) {
-    const slug = examplePages.get(number)
-    if (!slug) {
+    const page = examplePages.get(number)
+    if (!page) {
       if (number.includes(".")) problems.push(`${chapter.slug}: הפניה לדוגמה שלא נמצאה, "${all}"`)
       return all
     }
-    return `[[${here(slug)}#${exampleId(number)}${bar}${all}]]`
+    if (!live(page)) return all
+    return `[[${here(page)}#${exampleId(number)}${bar}${all}]]`
   }
   if (number.includes(".")) {
     const found = topic.sections.get(number)
@@ -455,56 +539,67 @@ function linkOne(all, word, number, topic, chapter, bar) {
       problems.push(`${chapter.slug}: הפניה לסעיף שלא נמצא, "${all}"`)
       return all
     }
-    return `[[${here(found.slug)}#${found.text}${bar}${all}]]`
+    if (!live(found.part)) return all
+    return `[[${here(found.part)}#${found.text}${bar}${all}]]`
   }
-  const slug = topic.chapterPages.get(number)
-  if (!slug) {
+  const page = topic.chapterPages.get(number)
+  if (!page) {
     problems.push(`${chapter.slug}: הפניה לפרק שלא נמצא, "${all}"`)
     return all
   }
-  if (slug === chapter.slug) return all
-  return `[[${slug}${bar}${all.replace(new RegExp(`${number}$`), String(siteNumber.get(slug)))}]]`
+  if (page === chapter) return all
+  if (!live(page)) return all
+  return `[[${page.slug}${bar}${all.replace(new RegExp(`${number}$`), String(siteNumber.get(page.slug)))}]]`
+}
+
+// תמונות: ![[שם]] או ![[שם|רוחב]]. מחפשים את הקובץ בכל הכספת לפי השם שלו (בפועל, ב-attachments).
+function findInVault(name) {
+  vaultFiles ??= readdirSync(vault, { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && !/(^|\/)\.(obsidian|git|claude)(\/|$)/.test(entry.parentPath.slice(vault.length)))
+    .map((entry) => join(entry.parentPath, entry.name))
+  return vaultFiles.filter((path) => basename(path) === name)
 }
 
 function collectImages(body, chapter) {
   return body.replace(/!\[\[([^\]|#]+)(\|[^\]]*)?\]\]/g, (all, file) => {
     const name = basename(file.trim())
-    const path = IMAGE_DIRS.map((dir) => join(vault, dir, name)).find(existsSync)
-    if (!path) problems.push(`${chapter.slug}: תמונה חסרה, ${name}`)
-    else images.set(name, path)
+    const found = findInVault(name)
+    if (found.length === 0) problems.push(`${chapter.slug}: תמונה חסרה, ${name}`)
+    else if (found.length > 1) problems.push(`${chapter.slug}: כמה קבצים בשם ${name} בכספת`)
+    else images.set(name, found[0])
     return all
   })
-}
-
-function related(slug) {
-  const links = RELATED[slug]
-  if (!links) return ""
-  const lines = links.map(([target, heading, text, why]) => {
-    if (!allSlugs.has(target)) problems.push(`${slug}: ראו גם לעמוד שלא קיים, ${target}`)
-    if (heading && !headingsBySlug.get(target)?.has(heading)) problems.push(`${slug}: ראו גם לכותרת שלא קיימת, ${target}#${heading}`)
-    return `- [[${target}${heading ? `#${heading}` : ""}|${text}]]: ${why}`
-  })
-  return `\n\n## ראו גם\n\n${lines.join("\n")}`
 }
 
 if (images.size) mkdirSync(join(content, "images"), { recursive: true })
 for (const [name, path] of images) copyFileSync(path, join(content, "images", name))
 
-for (const slug of Object.keys(RELATED)) if (!allSlugs.has(slug)) problems.push(`RELATED: אין עמוד ${slug}`)
+// ההגדרות של Callout Studio (צבעים, אייקונים), אם יש בכספת: התוסף שלו ל-Quartz קורא אותן בבנייה.
+const studio = join(vault, "callout-studio-quartz.md")
+if (existsSync(studio)) copyFileSync(studio, join(content, "callout-studio-quartz.md"))
 
 // קבצי דוגמה שאין להם דוגמה בכספת (מספר שהשתנה, או שגיאת הקלדה בשם הקובץ).
-for (const topic of topics) {
-  const dir = join(examplesDir, topic.dir)
-  if (!existsSync(dir)) continue
+for (const topic of book) {
+  const dir = join(examplesDir, topic.slug ?? "")
+  if (!topic.slug || !existsSync(dir)) continue
   for (const name of readdirSync(dir)) {
     const n = name.replace(/\.md$/, "")
-    if (name.endsWith(".md") && !examplePages.has(n)) problems.push(`examples/${topic.dir}/${name}: אין דוגמה ${n} בסיכום`)
+    if (name.endsWith(".md") && !examplePages.has(n)) notes.push(`examples/${topic.slug}/${name}: אין דוגמה ${n} בסיכום`)
   }
 }
 
-const pages = topics.reduce((sum, t) => sum + t.chapters.length, 0)
+const pages = allChapters.length
 console.log(`יובאו ${topics.length} נושאים: ${pages} עמודים, ${examplePages.size} דוגמאות, ${images.size} תמונות.`)
+if (pending.size) {
+  console.log(`\nעמודים שיש אליהם הפניות, אבל הם עוד לא באתר (ההפניות נשארו טקסט):`)
+  for (const name of [...pending].sort((a, b) => a.localeCompare(b, "he", { numeric: true }))) console.log(`  - ${name}`)
+}
+if (warnings.length || notes.length) {
+  console.log(`\nלידיעה:`)
+  for (const w of [...warnings, ...notes]) console.log(`  - ${w}`)
+}
 if (problems.length) {
   console.log(`\n${problems.length} דברים לבדוק:`)
   for (const p of problems) console.log(`  - ${p}`)
+  process.exitCode = 1
 }

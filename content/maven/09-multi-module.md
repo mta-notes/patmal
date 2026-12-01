@@ -1,6 +1,7 @@
 ---
 title: "פרויקטים מרובי מודולים"
 group: "Maven"
+topic: 1
 description: "למה מפצלים למודולים, ירושה בין POM־ים, ה־Effective POM וה־Super POM, ואפליקציית ספר הטלפונים."
 exercises:
   - n: "1.11"
@@ -414,7 +415,7 @@ mvn clean install
 [ERROR] 	Could not find artifact mta.patmal.maven.phone-book:phone-book-storage:jar:1.0-SNAPSHOT
 ```
 
-`service` לא מכיר את התיקייה שלידו. הוא מחפש את `common` ואת `storage` ב-`.m2` ([[01-maven/06-dependencies#6.4 תהליך פתרון התלויות (Resolution)|סעיף 6.4]]), ושם הם עוד לא נמצאים. זה בדיוק ההבדל בין `package` ל-`install` [[01-maven/04-lifecycle#4.3 ה-Default Lifecycle|מסעיף 4.3]]: רק `install` שם מודול במקום שבו מודול אחר יכול למצוא אותו. אז צריך להתקין כל מודול בעצמו, ובסדר הנכון:
+`service` לא מכיר את התיקייה שלידו. הוא מחפש את `common` ואת `storage` ב-`.m2` ([[maven/06-dependencies#6.4 תהליך פתרון התלויות (Resolution)|סעיף 6.4]]), ושם הם עוד לא נמצאים. זה בדיוק ההבדל בין `package` ל-`install` [[maven/04-lifecycle#4.3 ה-Default Lifecycle|מסעיף 4.3]]: רק `install` שם מודול במקום שבו מודול אחר יכול למצוא אותו. אז צריך להתקין כל מודול בעצמו, ובסדר הנכון:
 
 ```bash
 cd phone-book
@@ -434,7 +435,7 @@ mvn exec:java -Dexec.mainClass=mta.patmal.maven.phonebook.usage.Main
 PhoneBookEntry[firstName=kipi, lastName=kipod, phone=777888999]
 ```
 
-זה עובד, אבל כל מי שמצטרף לפרויקט צריך לדעת את הסדר בעל-פה, וכל שינוי משותף דורש לערוך ארבעה קבצים. את השכפול נפתור [[#ex-1-12|בדוגמה 1.12]], ואת הסדר [[01-maven/10-aggregation#ex-1-13|בדוגמה 1.13]].
+זה עובד, אבל כל מי שמצטרף לפרויקט צריך לדעת את הסדר בעל-פה, וכל שינוי משותף דורש לערוך ארבעה קבצים. את השכפול נפתור [[#ex-1-12|בדוגמה 1.12]], ואת הסדר [[maven/10-aggregation#ex-1-13|בדוגמה 1.13]].
 
 ___
 
@@ -513,7 +514,7 @@ ___
 [ERROR]     'dependencies.dependency.[mta.patmal.maven.phone-book:phone-book-common:1.0-SNAPSHOT]' for mta.patmal.maven.phone-book:phone-book-common:1.0-SNAPSHOT is referencing itself. @ mta.patmal.maven.phone-book:phone-book:1.0-SNAPSHOT, phone-book/pom.xml, line 20, column 21
 ```
 
-את זה נפתור [[01-maven/10-aggregation#ex-1-15|בדוגמה 1.15]].
+את זה נפתור [[maven/10-aggregation#ex-1-15|בדוגמה 1.15]].
 
 **לבנות.** עדיין אין אגרגציה, אז עדיין בונים מודול-מודול. אבל יש מלכודת חדשה. `storage` נבנה בלי בעיה, כי Maven מוצא את ההורה בתיקייה שמעליו (`../pom.xml` היא ברירת המחדל). אבל כשבונים את `service`, הוא קורא מ-`.m2` את ה-POM של `storage`, ושם כתוב ש-`storage` יורש מ-`phone-book`, שלא נמצא ב-`.m2`:
 

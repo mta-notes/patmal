@@ -1,6 +1,7 @@
 ---
 title: "Aggregation ו־Dependency Management"
 group: "Maven"
+topic: 1
 description: "Aggregator POM וה־Reactor, Uber JAR, ריכוז גרסאות בהורה, ו־BOM עם scope מסוג import."
 exercises:
   - n: "1.13"
@@ -102,7 +103,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-1-13">דוגמה 1.13 — Aggregator POM</h4>
 
-נוסיף ל-POM ההורה [[01-maven/09-multi-module#ex-1-12|מדוגמה 1.12]] בלוק `<modules>`. מעכשיו אותו קובץ הוא גם ההורה של המודולים (הם מצביעים עליו עם `<parent>`) וגם האגרגטור שלהם (הוא מצביע עליהם עם `<modules>`). בכוונה נכתוב את המודולים בסדר שהוא **לא** סדר הבנייה, `service` לפני `storage`:
+נוסיף ל-POM ההורה [[maven/09-multi-module#ex-1-12|מדוגמה 1.12]] בלוק `<modules>`. מעכשיו אותו קובץ הוא גם ההורה של המודולים (הם מצביעים עליו עם `<parent>`) וגם האגרגטור שלהם (הוא מצביע עליהם עם `<modules>`). בכוונה נכתוב את המודולים בסדר שהוא **לא** סדר הבנייה, `service` לפני `storage`:
 
 ```xml
 <!-- phone-book/pom.xml -->
@@ -150,7 +151,7 @@ mvn clean install
 [INFO] BUILD SUCCESS
 ```
 
-ה-Reactor קרא את כל חמשת ה-POM-ים, בנה מהתלויות גרף, וחישב סדר. `storage` נבנה **לפני** `service`, למרות שב-`<modules>` הוא כתוב אחריו, כי `service` תלוי בו. ושימו לב לשורה השנייה: גם ה-POM ההורה הוא חלק מהגרף, והוא נבנה **אחרי** `common`, כי [[01-maven/09-multi-module#ex-1-12|בדוגמה 1.12]] הכנסנו אליו תלות ב-`common`. כל מודול נבנה עד `install`, ולכן כשמגיע תורו של מודול, כל מה שהוא צריך כבר מוכן. ה-Reactor Summary בסוף מראה כמה זמן לקח כל מודול, ואם משהו נכשל, איפה.
+ה-Reactor קרא את כל חמשת ה-POM-ים, בנה מהתלויות גרף, וחישב סדר. `storage` נבנה **לפני** `service`, למרות שב-`<modules>` הוא כתוב אחריו, כי `service` תלוי בו. ושימו לב לשורה השנייה: גם ה-POM ההורה הוא חלק מהגרף, והוא נבנה **אחרי** `common`, כי [[maven/09-multi-module#ex-1-12|בדוגמה 1.12]] הכנסנו אליו תלות ב-`common`. כל מודול נבנה עד `install`, ולכן כשמגיע תורו של מודול, כל מה שהוא צריך כבר מוכן. ה-Reactor Summary בסוף מראה כמה זמן לקח כל מודול, ואם משהו נכשל, איפה.
 
 אפשר גם לבנות רק חלק. `-pl` (projects list) בוחר מודול, ו-`-am` (also make) מוסיף את כל מה שהוא צריך:
 
@@ -181,7 +182,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-1-14">דוגמה 1.14 — Uber JAR עם Assembly</h4>
 
-עכשיו כשהאגרגטור רואה את כל המוצר, נייצר ממנו תוצר סופי אחד: **uber jar**, כלומר jar יחיד שמכיל את הקוד של כל ארבעת המודולים, ואם היו להם תלויות חיצוניות, גם אותן. זה הפתרון השני לבעיה [[01-maven/06-dependencies#ex-1-5|מדוגמה 1.5]], אחרי תיקיית ה-`libs` של [[01-maven/06-dependencies#ex-1-7|דוגמה 1.7]].
+עכשיו כשהאגרגטור רואה את כל המוצר, נייצר ממנו תוצר סופי אחד: **uber jar**, כלומר jar יחיד שמכיל את הקוד של כל ארבעת המודולים, ואם היו להם תלויות חיצוניות, גם אותן. זה הפתרון השני לבעיה [[maven/06-dependencies#ex-1-5|מדוגמה 1.5]], אחרי תיקיית ה-`libs` של [[maven/06-dependencies#ex-1-7|דוגמה 1.7]].
 
 את העבודה עושה ה-`maven-assembly-plugin`, ומגדירים אותו במודול `phone-book-usage`, כי שם נמצא ה-`main` ושם כל שאר המודולים כבר זמינים כתלויות:
 
@@ -232,7 +233,7 @@ ___
 10794  phone-book-usage-1.0-SNAPSHOT-jar-with-dependencies.jar
 ```
 
-מכירים את הסיומת? זה **classifier** ([[01-maven/06-dependencies#6.2 Classifier|סעיף 6.2]]): השם של ה-descriptor הופך ל-classifier של הקובץ החדש, והוא מותקן ב-`.m2` ליד ה-jar הרגיל, עם אותו GAV. ומה יש בפנים?
+מכירים את הסיומת? זה **classifier** ([[maven/06-dependencies#6.2 Classifier|סעיף 6.2]]): השם של ה-descriptor הופך ל-classifier של הקובץ החדש, והוא מותקן ב-`.m2` ליד ה-jar הרגיל, עם אותו GAV. ומה יש בפנים?
 
 ```bash
 unzip -l phone-book-usage/target/phone-book-usage-1.0-SNAPSHOT-jar-with-dependencies.jar | grep -E 'class|MANIFEST'
@@ -418,7 +419,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-1-15">דוגמה 1.15 — Dependency Management</h4>
 
-[[01-maven/09-multi-module#ex-1-12|בדוגמה 1.12]] ההורה הכניס את `phone-book-common` לרשימת ה-`<dependencies>` שלו, וכך כל ילד קיבל אותו, גם אם לא ביקש. זה גם יצר את המעגל עם `common`. ובכל ילד עדיין כתובה גרסה מפורשת לכל מודול אחר, `1.0-SNAPSHOT`, כך שמעבר לגרסה הבאה דורש לעבור על כל הקבצים. נעביר את התלויות בין המודולים ל-`<dependencyManagement>` בהורה:
+[[maven/09-multi-module#ex-1-12|בדוגמה 1.12]] ההורה הכניס את `phone-book-common` לרשימת ה-`<dependencies>` שלו, וכך כל ילד קיבל אותו, גם אם לא ביקש. זה גם יצר את המעגל עם `common`. ובכל ילד עדיין כתובה גרסה מפורשת לכל מודול אחר, `1.0-SNAPSHOT`, כך שמעבר לגרסה הבאה דורש לעבור על כל הקבצים. נעביר את התלויות בין המודולים ל-`<dependencyManagement>` בהורה:
 
 ```xml
 <!-- phone-book/pom.xml -->
@@ -454,7 +455,7 @@ ___
 </dependencies>
 ```
 
-שני בלוקים, ושני תפקידים שונים. ב-`<dependencyManagement>` כתוב רק **מה הגרסה** של כל מודול, אם מישהו ירצה אותו. אף ילד לא מקבל משם שום תלות. הגרסה עצמה היא `${project.version}`, property מובנה ([[01-maven/08-properties#7.2 Properties מובנים|סעיף 7.2]]), כך שכל המודולים תמיד באותה גרסה כמו הפרויקט. ב-`<dependencies>` הרגיל נשאר רק JUnit, שהוא תלות אמיתית, וכל ילד באמת מקבל אותו בירושה.
+שני בלוקים, ושני תפקידים שונים. ב-`<dependencyManagement>` כתוב רק **מה הגרסה** של כל מודול, אם מישהו ירצה אותו. אף ילד לא מקבל משם שום תלות. הגרסה עצמה היא `${project.version}`, property מובנה ([[maven/08-properties#7.2 Properties מובנים|סעיף 7.2]]), כך שכל המודולים תמיד באותה גרסה כמו הפרויקט. ב-`<dependencies>` הרגיל נשאר רק JUnit, שהוא תלות אמיתית, וכל ילד באמת מקבל אותו בירושה.
 
 עכשיו כל ילד מצהיר במפורש במה הוא משתמש, אבל רק עם **group ו-artifact**, בלי version:
 
@@ -635,9 +636,9 @@ Maven לא מנחש גרסה. בלי version מפורש וכשאין ל-group ו
 
 ## 8.7 סגירת מעגל: scope מסוג import ו-BOM
 
-זוכרים [[01-maven/07-conflicts-and-scopes#6.9 Scopes — מתי תלות זמינה|שבסעיף 6.9]] אמרנו ש-scope מסוג `import` יחכה לאחר כך? הגיע הזמן. **Scope import הוא קונטיינר של מידע dependencyManagement.** קוראים לו בדרך כלל **BOM** — **B**ill **O**f **M**aterials (רשימת חומרים, כמו במפעל). מצהירים עליו כמו על תלות, אבל **הוא לא מביא שום תלות אמיתית** — רק בלוק של `dependencyManagement`. משתמשים בו בפרויקטים גדולים שרוצים להכתיב גרסאות כדי ליצור סינרגיה בין רכיבים שונים (למשל Spring Boot).
+זוכרים [[maven/07-conflicts-and-scopes#6.9 Scopes — מתי תלות זמינה|שבסעיף 6.9]] אמרנו ש-scope מסוג `import` יחכה לאחר כך? הגיע הזמן. **Scope import הוא קונטיינר של מידע dependencyManagement.** קוראים לו בדרך כלל **BOM** — **B**ill **O**f **M**aterials (רשימת חומרים, כמו במפעל). מצהירים עליו כמו על תלות, אבל **הוא לא מביא שום תלות אמיתית** — רק בלוק של `dependencyManagement`. משתמשים בו בפרויקטים גדולים שרוצים להכתיב גרסאות כדי ליצור סינרגיה בין רכיבים שונים (למשל Spring Boot).
 
-ותופתעו — כבר ראינו אחד! ב-POM שה-archetype יצר [[01-maven/02-basics#ex-1-1|בדוגמה 1.1]]:
+ותופתעו — כבר ראינו אחד! ב-POM שה-archetype יצר [[maven/02-basics#ex-1-1|בדוגמה 1.1]]:
 
 ```xml
 <dependencyManagement>

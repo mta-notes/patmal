@@ -1,6 +1,7 @@
 ---
 title: "Plugins"
 group: "Maven"
+topic: 1
 description: "Plugin ו־Goal, הרצה ישירה ודרך מחזור החיים, הגדרה ב־pom.xml ותרגול ראשון."
 exercises:
   - n: "1.3"
@@ -92,7 +93,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-1-3">דוגמה 1.3 — הרצת Plugins ישירות</h4>
 
-[[01-maven/04-lifecycle#ex-1-2|בדוגמה 1.2]] נתנו ל-Maven שלבים, והוא בחר לבד אילו goals להריץ. עכשיו נעשה את העבודה שלו ביד: נריץ שלושה goals, אחד-אחד, בלי שום שלב:
+[[maven/04-lifecycle#ex-1-2|בדוגמה 1.2]] נתנו ל-Maven שלבים, והוא בחר לבד אילו goals להריץ. עכשיו נעשה את העבודה שלו ביד: נריץ שלושה goals, אחד-אחד, בלי שום שלב:
 
 ```bash
 mvn clean:clean
@@ -113,7 +114,7 @@ mvn jar:jar
 [INFO] Building jar: .../hello-world/target/hello-world-1.0-SNAPSHOT.jar
 ```
 
-קיבלנו jar, בלי להריץ אף שלב. כל פקודה הריצה goal אחד בדיוק, ושום דבר מלבדו: לא `resources:resources`, לא `compiler:testCompile` ולא הבדיקות. זה ההבדל בין שתי הדרכים [[#5.2 הרצה עצמאית של Goal|מסעיף 5.2]] [[#5.3 הרצת Plugins דרך מחזור החיים|ומסעיף 5.3]]: שלב מריץ את כל מה שלפניו, ו-goal מריץ רק את עצמו. שימו לב גם ל-execution id בסוגריים. כשה-goal רץ מתוך שלב, הוא נקרא `default-compile` (כמו [[01-maven/04-lifecycle#ex-1-2|בדוגמה 1.2]]), וכשהוא רץ ישירות משורת הפקודה, `default-cli`.
+קיבלנו jar, בלי להריץ אף שלב. כל פקודה הריצה goal אחד בדיוק, ושום דבר מלבדו: לא `resources:resources`, לא `compiler:testCompile` ולא הבדיקות. זה ההבדל בין שתי הדרכים [[#5.2 הרצה עצמאית של Goal|מסעיף 5.2]] [[#5.3 הרצת Plugins דרך מחזור החיים|ומסעיף 5.3]]: שלב מריץ את כל מה שלפניו, ו-goal מריץ רק את עצמו. שימו לב גם ל-execution id בסוגריים. כשה-goal רץ מתוך שלב, הוא נקרא `default-compile` (כמו [[maven/04-lifecycle#ex-1-2|בדוגמה 1.2]]), וכשהוא רץ ישירות משורת הפקודה, `default-cli`.
 
 ולכן goal שמריצים לבד גם לא מגן עלינו מסדר לא נכון. נמחק את `target` ונבקש jar מיד, בלי לקמפל קודם:
 
@@ -193,7 +194,7 @@ compiler:testCompile
 
 בואו נראה את זה על plugin שכולנו משתמשים בו, גם אם לא ידענו: **Compiler plugin** — זה שמקמפל את הקוד. יש לו **שני goals**: `compile`, שרץ בשלב `compile`, ו-`testCompile`, שרץ בשלב `test-compile`. ויש לו כמה properties חשובים: גרסת קוד המקור (`source`), גרסת קוד היעד (`target`), ו**אחרי JDK 9 — בלוק `release` אחד** שמחליף את שניהם.
 
-התמונה הבאה היא מתוך IntelliJ, מה-**Effective POM** (ה-POM ה"סופי" ש-Maven באמת רואה — נלמד עליו [[01-maven/09-multi-module#8.2 ירושה (Inheritance)|בסעיף 8.2]]). רואים שם שני executions של ה-compiler plugin: `default-compile` שמחובר לשלב `compile` עם ה-goal `compile`, ו-`default-testCompile` שמחובר לשלב `test-compile` עם ה-goal `testCompile`. אלה בדיוק החיבורים מהטבלה למעלה. מישהו הגדיר אותם בשבילנו.
+התמונה הבאה היא מתוך IntelliJ, מה-**Effective POM** (ה-POM ה"סופי" ש-Maven באמת רואה — נלמד עליו [[maven/09-multi-module#8.2 ירושה (Inheritance)|בסעיף 8.2]]). רואים שם שני executions של ה-compiler plugin: `default-compile` שמחובר לשלב `compile` עם ה-goal `compile`, ו-`default-testCompile` שמחובר לשלב `test-compile` עם ה-goal `testCompile`. אלה בדיוק החיבורים מהטבלה למעלה. מישהו הגדיר אותם בשבילנו.
 
 ![[maven-compiler-plugin-effective-pom.png|520]]
 
@@ -211,7 +212,7 @@ compiler:testCompile
 </plugin>
 ```
 
-ויש גם קיצור דרך. בגלל שזה כל כך נפוץ לעדכן את ה-source וה-target, אפשר פשוט להשתמש בזוג properties (נלמד על properties [[01-maven/08-properties|בפרק 8]]) כדי לקבל את אותה תוצאה, בלי לגעת בכלל בבלוק ה-plugin:
+ויש גם קיצור דרך. בגלל שזה כל כך נפוץ לעדכן את ה-source וה-target, אפשר פשוט להשתמש בזוג properties (נלמד על properties [[maven/08-properties|בפרק 8]]) כדי לקבל את אותה תוצאה, בלי לגעת בכלל בבלוק ה-plugin:
 
 ```xml
 <properties>
@@ -312,11 +313,11 @@ Hello World!
 וה-`<mainClass>` כתוב ברמת ה-plugin ולא בתוך ה-execution, אז הוא תקף גם כשמריצים את ה-goal ישירות. פקודה כמו `mvn compile exec:java` (שלב ואחריו goal, באותה שורה) תקמפל ותריץ את `App`, בלי להגיע ל-`package` בכלל.
 
 > [!tip] טיפ: שני מקומות לאותה גרסת Java זה מתכון לבלבול
-> כרגע כתוב ב-POM גם 17 (ב-property) וגם 21 (ב-plugin), וקל לשנות את אחד ולשכוח את השני. [[01-maven/08-properties#ex-1-10|בדוגמה 1.10]] נשאיר רק את ה-property, עם 21, ונמחק את ה-`<configuration>`.
+> כרגע כתוב ב-POM גם 17 (ב-property) וגם 21 (ב-plugin), וקל לשנות את אחד ולשכוח את השני. [[maven/08-properties#ex-1-10|בדוגמה 1.10]] נשאיר רק את ה-property, עם 21, ונמחק את ה-`<configuration>`.
 
 ## 5.5 תרגול: פרויקט Maven ראשון
 
-הגיע הזמן לעשות את זה לבד. במצגת יש שני תרגילים שמסכמים את כל מה שלמדנו עד עכשיו, ובעצם משחזרים את מה שעשינו [[01-maven/02-basics#ex-1-1|בדוגמה 1.1]] עד [[#ex-1-4|דוגמה 1.4]]. תנסו קודם לבד, ורק אחר כך תפתחו את הפתרון.
+הגיע הזמן לעשות את זה לבד. במצגת יש שני תרגילים שמסכמים את כל מה שלמדנו עד עכשיו, ובעצם משחזרים את מה שעשינו [[maven/02-basics#ex-1-1|בדוגמה 1.1]] עד [[#ex-1-4|דוגמה 1.4]]. תנסו קודם לבד, ורק אחר כך תפתחו את הפתרון.
 
 **תרגיל א' — יצירת פרויקט Maven פשוט:**
 

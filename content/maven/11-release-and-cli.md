@@ -1,6 +1,7 @@
 ---
 title: "Release ושורת הפקודה"
 group: "Maven"
+topic: 1
 description: "maven-release-plugin, ואפשרויות שימושיות של mvn בשורת הפקודה."
 exercises:
   - n: "1.16"
@@ -191,7 +192,7 @@ ___
 
 <h4 class="hd-exercise" id="ex-1-17">דוגמה 1.17 — אפשרויות שורת פקודה</h4>
 
-ננסה את שני הזוגות החשובים מהסעיף על `hello-world` [[01-maven/08-properties#ex-1-10|מדוגמה 1.10]]: שתי הדרכים לדלג על בדיקות, ו-offline.
+ננסה את שני הזוגות החשובים מהסעיף על `hello-world` [[maven/08-properties#ex-1-10|מדוגמה 1.10]]: שתי הדרכים לדלג על בדיקות, ו-offline.
 
 **`-DskipTests` מול `-Dmaven.test.skip=true`.** קודם הראשון:
 
@@ -233,7 +234,7 @@ mvn -o clean install
 [INFO] BUILD SUCCESS
 ```
 
-עכשיו נבקש גרסה של Kafka שעוד לא הורדנו, עם ה-property [[01-maven/08-properties#ex-1-10|מדוגמה 1.10]]:
+עכשיו נבקש גרסה של Kafka שעוד לא הורדנו, עם ה-property [[maven/08-properties#ex-1-10|מדוגמה 1.10]]:
 
 ```bash
 mvn -o clean install -Dkafka.version=3.9.1
@@ -248,7 +249,7 @@ mvn -o clean install -Dkafka.version=3.9.1
 
 ההודעה אומרת בדיוק מה קרה: Maven יודע שהקובץ נמצא ב-central, אבל אסור לו לצאת לרשת, וב-`.m2` הוא לא נמצא. אותה פקודה בלי `-o` תוריד את 3.9.1 ותצליח.
 
-ומה עם `-U`? הוא משפיע רק על תלויות SNAPSHOT שמגיעות ממאגר מרוחק, ול-`hello-world` אין כאלה (כל התלויות שלו הן RELEASE), אז כאן לא נראה הבדל. בפרויקט שתלוי ב-SNAPSHOT של צוות אחר, `mvn -U install` בודק מיד אם יש גרסה חדשה, גם אם לא עבר יום מאז הבדיקה הקודמת ([[01-maven/06-dependencies#6.4 תהליך פתרון התלויות (Resolution)|סעיף 6.4]]).
+ומה עם `-U`? הוא משפיע רק על תלויות SNAPSHOT שמגיעות ממאגר מרוחק, ול-`hello-world` אין כאלה (כל התלויות שלו הן RELEASE), אז כאן לא נראה הבדל. בפרויקט שתלוי ב-SNAPSHOT של צוות אחר, `mvn -U install` בודק מיד אם יש גרסה חדשה, גם אם לא עבר יום מאז הבדיקה הקודמת ([[maven/06-dependencies#6.4 תהליך פתרון התלויות (Resolution)|סעיף 6.4]]).
 
 > [!tip] טיפ: הכפתורים בחלון של Maven ב-IntelliJ
 > בסרגל של חלון ה-Maven יש כפתור **Toggle Offline Mode** (שקול ל-`-o`) וכפתור **Toggle 'Skip Tests' Mode** (שקול ל-`-DskipTests`). כשהם דולקים, הם חלים על כל הרצה מהחלון, אז כדאי לזכור לכבות אותם.
