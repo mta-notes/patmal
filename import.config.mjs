@@ -1,5 +1,5 @@
 // מה שמיוחד לקורס בייבוא מהכספת. כל השאר בסקריפט המשותף שבבסיס
-// (quartz-hebrew, scripts/import-notes.mjs), שההסבר המלא בראשו.
+// (course-kit, scripts/import-notes.mjs), שההסבר המלא בראשו.
 
 // rewrites: [מה שכתוב בכספת, מה שעולה לאתר], לפי נושא ה-url (maven, spring…). אפשר לכתוב בהם
 // קישורים בסגנון הכספת ([[#8.5 Aggregation|…]]).
