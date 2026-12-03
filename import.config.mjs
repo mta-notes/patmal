@@ -37,8 +37,8 @@ const REWRITES = {
 }
 
 export default {
-  // איפה הכספת. אפשר לעקוף בארגומנט לסקריפט או ב-NOTES_DIR.
-  vault: "~/Library/CloudStorage/OneDrive-Personal/Computer Science/Courses/E2E Dev/E2E Dev BOOK",
+  // הכספת, בתוך הריפו. את התיקייה הזו פותחים ב-Obsidian.
+  vault: "patmal-notes",
   // כל דוגמה (#### דוגמה N.M — …) מוחלפת בקובץ examples/<נושא ה-url>/<N.M>.md.
   examples: "files",
   // "בפרק 3", "בסעיף 2.7" ו"בדוגמה 1.5" בטקסט הופכים לקישורים.

@@ -1,0 +1,528 @@
+{
+  "callouts": [
+    {
+      "builtIn": false,
+      "colorDark": "#94a3b8",
+      "colorLight": "#64748b",
+      "defaultFolded": false,
+      "displayName": "הרחבה משעממת",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "coffee"
+      },
+      "id": "הרחבה משעממת",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#2dd4bf",
+      "colorLight": "#0d9488",
+      "defaultFolded": false,
+      "displayName": "לסיכום",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "list-checks"
+      },
+      "id": "לסיכום",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#a78bfa",
+      "colorLight": "#7c3aed",
+      "defaultFolded": false,
+      "displayName": "מושגים",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "book-open-text"
+      },
+      "id": "מושגים",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#fbbf24",
+      "colorLight": "#d97706",
+      "defaultFolded": false,
+      "displayName": "פלשבקים מגיא רונן",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "history"
+      },
+      "id": "פלשבקים מגיא רונן",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#4ade80",
+      "colorLight": "#16a34a",
+      "defaultFolded": false,
+      "displayName": "פתרון",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "key-round"
+      },
+      "id": "פתרון",
+      "source": "user"
+    },
+    {
+      "builtIn": false,
+      "colorDark": "#fb923c",
+      "colorLight": "#ea580c",
+      "defaultFolded": false,
+      "displayName": "שימו לב",
+      "foldable": false,
+      "icon": {
+        "type": "lucide",
+        "value": "triangle-alert"
+      },
+      "id": "שימו לב",
+      "source": "user"
+    }
+  ],
+  "settings": {
+    "autocomplete": {
+      "enabled": true
+    },
+    "competitorImportBannerHandled": false,
+    "contextMenu": {
+      "enabled": true,
+      "items": {
+        "heading": [
+          {
+            "enabled": true,
+            "id": "cutSection"
+          },
+          {
+            "enabled": true,
+            "id": "copySection"
+          },
+          {
+            "enabled": true,
+            "id": "deleteSection"
+          },
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ],
+        "inline": [
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ],
+        "regular": [
+          {
+            "enabled": true,
+            "id": "copyMarkdown"
+          },
+          {
+            "enabled": true,
+            "id": "foldDefaults"
+          },
+          {
+            "enabled": true,
+            "id": "edit"
+          },
+          {
+            "enabled": true,
+            "id": "openSettings"
+          }
+        ]
+      }
+    },
+    "customCommands": [],
+    "customPalettes": [],
+    "disabledFixedCommands": [],
+    "fallbackCalloutId": "note",
+    "globalStyle": {
+      "alignContentWithTitle": false,
+      "borderRadius": 4,
+      "borderSides": {
+        "bottom": false,
+        "left": false,
+        "right": false,
+        "top": false
+      },
+      "borderWidth": 2.5,
+      "contentScale": 1,
+      "heading": {
+        "borderRadius": 4,
+        "borderSides": {
+          "bottom": false,
+          "left": false,
+          "right": false,
+          "top": false
+        },
+        "borderWidth": 1.5,
+        "marginTop": 0.5,
+        "paddingBottom": 0.25,
+        "paddingTop": 0.25
+      },
+      "inline": {
+        "borderRadius": 16,
+        "borderSides": {
+          "bottom": false,
+          "left": false,
+          "right": false,
+          "top": false
+        },
+        "borderWidth": 1.5,
+        "fontScale": 1
+      },
+      "titleScale": 1
+    },
+    "headingCallouts": {
+      "enabled": true,
+      "refCleanTitles": true,
+      "refShowIcon": true,
+      "showFoldArrow": true
+    },
+    "iconLibraries": {
+      "hidden": [],
+      "order": []
+    },
+    "iconSources": {
+      "lastCategory": {
+        "material": ""
+      },
+      "lastEmojiSkinTone": 0,
+      "materialStyleDefault": "rounded",
+      "materialWeightDefault": 300
+    },
+    "inlineCallouts": {
+      "allowContent": true,
+      "enabled": true
+    },
+    "language": "auto",
+    "metadataColors": {
+      "enabled": true
+    },
+    "quickInsertSource": "all",
+    "suggestions": {
+      "callouts": true,
+      "metadata": true,
+      "metadataWords": [],
+      "themeCallouts": true,
+      "themeMetadata": true
+    },
+    "themeCalloutStyles": {
+      "enabled": true
+    },
+    "userImages": [],
+    "welcomeSeen": false
+  },
+  "version": 5,
+  "calloutStudioSync": {
+    "version": 2,
+    "stamps": {
+      "[\"callouts\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"id\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"displayName\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"icon\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"colorLight\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"colorDark\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"foldable\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"defaultFolded\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"builtIn\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"source\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"הרחבה משעממת\",\"aliases\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"id\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"displayName\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"icon\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"colorLight\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"colorDark\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"foldable\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"defaultFolded\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"builtIn\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"source\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"לסיכום\",\"aliases\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"id\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"displayName\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"icon\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"colorLight\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"colorDark\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"foldable\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"defaultFolded\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"builtIn\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"source\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"מושגים\",\"aliases\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"id\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"displayName\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"icon\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"colorLight\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"colorDark\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"foldable\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"defaultFolded\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"builtIn\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"source\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פלשבקים מגיא רונן\",\"aliases\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"id\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"displayName\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"icon\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"colorLight\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"colorDark\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"foldable\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"defaultFolded\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"builtIn\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"source\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"פתרון\",\"aliases\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"id\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"displayName\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"icon\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"colorLight\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"colorDark\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"foldable\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"defaultFolded\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"builtIn\"]": [
+        1,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"source\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"callouts\",\"שימו לב\",\"aliases\"]": [
+        2,
+        "eeda5a75-4c1f-48e1-a25d-f40dd48c260f"
+      ],
+      "[\"settings\",\"suggestions\"]": [
+        3,
+        "65d69c08-3fee-45b9-899c-39f24c2e7e97"
+      ],
+      "[\"settings\",\"suggestions\",\"callouts\"]": [
+        3,
+        "65d69c08-3fee-45b9-899c-39f24c2e7e97"
+      ],
+      "[\"settings\",\"suggestions\",\"themeCallouts\"]": [
+        3,
+        "65d69c08-3fee-45b9-899c-39f24c2e7e97"
+      ],
+      "[\"settings\",\"suggestions\",\"metadata\"]": [
+        3,
+        "65d69c08-3fee-45b9-899c-39f24c2e7e97"
+      ],
+      "[\"settings\",\"suggestions\",\"themeMetadata\"]": [
+        3,
+        "65d69c08-3fee-45b9-899c-39f24c2e7e97"
+      ],
+      "[\"settings\",\"suggestions\",\"metadataWords\"]": [
+        3,
+        "65d69c08-3fee-45b9-899c-39f24c2e7e97"
+      ]
+    },
+    "fingerprint": "1908d9b4be31bfb1"
+  }
+}
