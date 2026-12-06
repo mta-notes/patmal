@@ -14,12 +14,7 @@ const site = await createSite({
   color: "#0369a1",
 
   hero: {
-    eyebrow: "סיכומי הקורס, סמסטר א' תשפ\"ז",
-    title: "פיתוח תוכנה,",
-    titleAccent: "מקצה לקצה.",
     lead: "צד השרת של ג'אווה, מכלי הבנייה ועד אפליקציה שלמה: Maven, Spring ו־Spring Boot. כל החומר של הקורס, מסודר לפי נושאים, עם דוגמאות קוד מלאות.",
-    primary: { text: "להתחיל לקרוא" },
-    secondary: { text: "הקוד ב-GitHub", href: `https://github.com/${repository}`, icon: "github" },
   },
 })
 
