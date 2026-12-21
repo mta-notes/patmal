@@ -277,8 +277,5 @@ ___
 
 ___
 
-> [!פלשבקים מגיא רונן] פלשבקים מגיא רונן
-> ב-.NET הספרייה הוותיקה והמוכרת למיפוי היא **AutoMapper**, והיא עובדת כמו ModelMapper: בזמן ריצה, עם reflection (ובונה מראש פונקציות מיפוי כדי להאיץ). המקבילה הישירה של MapStruct היא **Mapperly**, שבנויה על Source Generators, שהכרנו בפרק 1: מגדירים `partial class` עם `[Mapper]` ומתודות `partial` בלי גוף, וה-generator כותב את הגוף בזמן הקומפילציה. בדיוק אותו רעיון, כולל אזהרות קומפילציה על שדות שלא מופו.
-
 > [!לסיכום] לסיכום
 > באפליקציה בשכבות, לאותו מידע יש כמה מחלקות (Entity, ‏DTO), וצריך להמיר ביניהן. המרה ידנית מייגעת, מועדת לטעויות שקטות ואימפרטיבית. **MapStruct** הוא annotation processor שכותב את קוד המיפוי בקומפילציה, לפי Convention over Configuration: בלי reflection בזמן ריצה, מהיר, וקריא. צריך גם את `mapstruct` (אנוטציות) וגם את `mapstruct-processor` (ב-`annotationProcessorPaths`), אחרת מקבלים `Cannot find implementation` בזמן ריצה. כותבים ממשק עם **`@Mapper`** ומתודות שממפות מהפרמטר לערך ההחזרה, ו-MapStruct מייצר `...Impl`. ברירת המחדל: שמות זהים, getters ו-setters ובנאי ריק. לשמות שונים כותבים **`@Mapping(target, source)`**, לפורמטים `numberFormat` ו-`dateFormat`, ולהמרה עם לוגיקה משלנו מתודה עם **`@Named`** ו-`qualifiedByName`. את המופע מקבלים עם **`Mappers.getMapper`**, ובמוסכמה שומרים אותו ב-`INSTANCE` (או, ב-Spring, עם `componentModel = "spring"`). שדה שלא מופה הוא אזהרת קומפילציה, ושם שגוי הוא שגיאה.

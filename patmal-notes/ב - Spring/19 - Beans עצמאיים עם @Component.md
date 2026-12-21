@@ -192,8 +192,5 @@ ___
 
 ובפועל, כמעט כל אפליקציה מודרנית משלבת: **`@Component`** (ו-stereotypes) על המחלקות שכתבנו בעצמנו, ו-**`@Configuration`** עם `@Bean` בשביל אובייקטים של ספריות חיצוניות, שאי אפשר לשים עליהן `@Component` כי אין לנו גישה לקוד שלהן. XML נשאר בעיקר בפרויקטים ותיקים.
 
-> [!פלשבקים מגיא רונן] פלשבקים מגיא רונן
-> ב-.NET אין מקבילה מובנית ל-component scan: את כל השירותים רושמים במפורש ב-`Program.cs` (‏`builder.Services.AddScoped<OrderService>()`), וזה דומה יותר ל-`@Configuration` מאשר ל-`@Component`. מי שרוצה סריקה אוטומטית משתמש בספרייה חיצונית כמו Scrutor. והמוסכמה של .NET היא הזרקה דרך constructor בלבד, בלי הזרקה לשדות, ומעניין שזו בדיוק גם ההמלצה של Spring היום.
-
 > [!לסיכום] לסיכום
 > **`@Component`** על מחלקה הופך אותה ל-Bean (השם: שם המחלקה באות קטנה), ו-**`@ComponentScan`** אומר ל-Spring באילו packages לחפש. על המחלקה אפשר לשים גם `@Scope`, ועל מתודות `@PostConstruct` ו-`@PreDestroy`. **`@Autowired`** מזריק לפי טיפוס, על שדה, setter או constructor (constructor יחיד לא צריך אותו), ועם `@Qualifier` בוחרים בין כמה מועמדים. הוא חובה כברירת מחדל, ושדות מוזרקים רק אחרי ה-constructor, ולכן בודקים אותם ב-`@PostConstruct`. ‏`@Autowired` על `List` או `Map` אוסף את כל ה-Beans מאותו טיפוס. ה-**stereotypes** ‏`@Controller`, ‏`@Service` ו-`@Repository` הם `@Component` עם תפקיד מוצהר, ו-**`@Resource`** הוא החלופה הסטנדרטית שמתאימה קודם לפי שם.

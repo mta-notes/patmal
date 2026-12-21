@@ -203,8 +203,5 @@ ___
 
 ___
 
-> [!פלשבקים מגיא רונן] פלשבקים מגיא רונן
-> ב-C# כל הסיפור של getters ו-setters נפתר בשפה עצמה, עם **properties**: ‏`public string Name { get; set; }` היא שורה אחת שמגדירה שדה, getter ו-setter, ו-`{ get; }` לבד היא property לקריאה בלבד. ‏C# 9 הוסיפה גם `record`, שמייצר לבד `ToString`, ‏`Equals` ו-`GetHashCode`. לכן ב-.NET אין באמת צורך ב-Lombok: מה ש-Lombok משיג ב-Java עם annotation processor, ‏C# קיבלה כחלק מהשפה.
-
 > [!לסיכום] לסיכום
 > **Lombok** הוא annotation processor שכותב בשבילנו את קוד ה-boilerplate בזמן הקומפילציה, בלי שום reflection בזמן ריצה. מוסיפים אותו כתלות עם scope של **`provided`**, כי הוא נדרש רק בקומפילציה ולא נארז עם התוצר, ומ-JDK 23 גם ב-**`annotationProcessorPaths`** של `maven-compiler-plugin`. כדי לראות מה הוא ייצר משתמשים ב-**delombok**, ו-IntelliJ מבין אותו דרך plugin. ‏**`@Getter`** ו-**`@Setter`** על שדה חלות עליו בלבד ועל המחלקה על כל השדות, חוץ מ-`static`. ‏`@Setter` לא עובד על `final`, המתודות `public` כברירת מחדל, ו-`boolean` פרימיטיבי מקבל `is`. ‏**`@ToString`** (רק על מחלקה) כולל את כל השדות שאינם `static`, בלי השדות של מחלקת האב, ומשתמש ב-getters כשיש.

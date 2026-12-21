@@ -151,8 +151,5 @@ ___
 
 ___
 
-> [!פלשבקים מגיא רונן] פלשבקים מגיא רונן
-> ב-ASP.NET Core כל זה נקרא Configuration. ה-`appsettings.json` הוא ה-`store.properties`, ‏`IConfiguration` הוא ה-`Environment`, וגם שם יש שכבות שנבדקות לפי סדר: הקובץ, אחריו `appsettings.Development.json`, אחריו משתני סביבה, ואחריהם הארגומנטים של שורת הפקודה. המקור שנוסף אחרון מנצח. ומה שעשינו בדוגמה 2.20 הוא בדיוק ה-**Options pattern**: ‏`builder.Services.Configure<ShippingSettings>(builder.Configuration.GetSection("Shipping"))`, ואז מזריקים `IOptions<ShippingSettings>`.
-
 > [!לסיכום] לסיכום
 > ל-Java יש שתי שכבות של properties: משתני סביבה (`System.getenv`) ו-properties של ה-JVM (`System.getProperties`, ‏`-D`). ב-Spring כל מקור של properties הוא **PropertySource**, וה-**Environment** מחזיק את כולם ומחפש בהם לפי סדר: JVM, אחריו משתני הסביבה, אחריו מקורות מותאמים (שאפשר למקם עם `addFirst`, ‏`addLast`, ‏`addBefore`, ‏`addAfter`). את ה-Environment מקבלים מה-context או עם `@Autowired`. ‏**`@PropertySource`** מוסיף קובץ properties, ו-**`@Value("${key:default}")`** מזריק ערך (אחרי ה-constructor, אלא אם הוא על פרמטר). את ה-`${}` מחליף ה-BFPP ‏**`PropertySourcesPlaceholderConfigurer`**, שמגדירים כ-`static`, וכדאי להגדיר אותו כדי שמפתח חסר יכשיל את העלייה.

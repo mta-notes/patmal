@@ -99,9 +99,6 @@ EmailSender implements [interface mta.patmal.spring.di.MessageSender]
 
 שימו לב שבשום מקום בקוד לא כתבנו `new EmailSender(...)`, ובכל זאת נוצר `EmailSender` ונשלח מייל. זה בדיוק מה ש-Spring עושה, רק בהרבה יותר גדול: הוא קורא מההגדרות את שם המחלקה כמחרוזת, יוצר ממנה מופע ב-reflection, מוצא את ה-setters לפי השמות שלהם ומפעיל אותם. **כל** היכולות של Spring מבוססות על reflection. וזה גם מסביר הרבה מהשגיאות שנראה בהמשך: כש-Spring לא מוצא מתודה בשם שכתבנו, הוא לא יכול לדעת את זה בזמן קומפילציה, אלא רק כשהוא מנסה ליצור את ה-Bean.
 
-> [!פלשבקים מגיא רונן] פלשבקים מגיא רונן
-> ב-C# זה כמעט אחד לאחד: `Type.GetType("MyStore.EmailSender")` הוא `Class.forName`, האובייקט `typeof(EmailSender)` הוא `EmailSender.class`, ו-`Activator.CreateInstance(type, "smtp.mystore.com")` יוצר מופע. גם `type.GetMethod("Send").Invoke(...)` עובד בדיוק כמו `getMethod(...).invoke(...)`. הקונטיינר של ASP.NET Core משתמש באותו מנגנון כדי למצוא את ה-constructor של מחלקה ולהזריק לו את מה שהוא צריך.
-
 ## 2.6 איך מוסיפים את Spring לפרויקט
 
 עכשיו כשאנחנו מכירים Maven, החלק הזה קל. Spring מופץ דרך Maven Central, ומה שצריך הוא תלות אחת:
